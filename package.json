@@ -7,13 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test lib/quotes.test.ts lib/business-logo.test.ts",
+    "test": "tsx --test lib/quotes.test.ts lib/business-logo.test.ts lib/quote-follow-up.test.ts lib/invoices.test.ts lib/scheduling.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.49.0",
-    "next": "^16.4.2",
+    "next": "^16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "stripe": "^17.7.0"
