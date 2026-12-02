@@ -143,6 +143,26 @@ export type Database = {
           quote_snapshot: Json;
         }
       >;
+      scheduled_jobs: Table<
+        {
+          id: string;
+          business_id: string;
+          quote_id: string;
+          scheduled_date: string;
+          scheduled_time: string;
+          status: "scheduled" | "in_progress" | "completed" | "cancelled";
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          business_id: string;
+          quote_id: string;
+          scheduled_date: string;
+          scheduled_time: string;
+          status?: "scheduled" | "in_progress" | "completed" | "cancelled";
+        }
+      >;
       invoice_payments: Table<
         {
           id: string;

@@ -248,6 +248,41 @@ tbody tr:last-child td { border-bottom: 0; }
 .follow-up-item-date { justify-items: end; flex: 0 0 auto; }
 .follow-up-overdue .badge { border-color: #f2c4bf; background: #fff7f6; color: #a43e35; }
 .follow-up-today .badge { border-color: #f5d5c3; background: #fff9f5; color: #a95129; }
+.schedule-page { max-width: 1000px; }
+.schedule-heading { align-items: flex-end; }
+.schedule-heading h1 { margin-bottom: 5px; }
+.schedule-agenda { display: grid; gap: 25px; }
+.schedule-day { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.schedule-day-heading { display: flex; align-items: baseline; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+.schedule-day-heading h2 { margin: 0; }
+.schedule-day-heading time, .schedule-day-heading > span { color: var(--muted); font-size: 0.8rem; }
+.schedule-day-heading > span { margin-left: auto; }
+.schedule-visit-list { margin: 0; padding: 0; list-style: none; }
+.schedule-visit { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; align-items: center; gap: 15px; padding: 17px 20px; }
+.schedule-visit + .schedule-visit { border-top: 1px solid var(--line); }
+.schedule-visit-time { color: var(--ink); font-family: Manrope, sans-serif; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.035em; }
+.schedule-visit-details { min-width: 0; }
+.schedule-visit-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.schedule-visit-title > a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.schedule-visit-title > a:hover { color: var(--accent-dark); text-decoration: underline; }
+.schedule-visit-details > p { margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.job-status-scheduled { border-color: #d7e4f0; background: #f2f7fb; color: #426d9b; }
+.job-status-in_progress { border-color: #f5d5c3; background: #fff9f5; color: #a95129; }
+.job-status-actions { min-width: 0; }
+.job-status-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.job-status-buttons .button { min-height: 36px; padding: 7px 10px; font-size: 0.76rem; }
+.job-status-actions .form-message { max-width: 245px; margin: 8px 0 0 auto; font-size: 0.75rem; }
+.schedule-empty { padding: 30px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.schedule-empty h2 { margin-bottom: 7px; }
+.schedule-empty p { max-width: 48ch; margin-bottom: 17px; color: var(--muted); }
+.job-scheduling-panel { display: grid; gap: 10px; margin: 20px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.job-scheduling-panel h2 { margin: 0; font-size: 1rem; }
+.job-scheduling-note { margin: 0; color: var(--muted); font-size: 0.79rem; line-height: 1.5; }
+.job-scheduling-form { display: grid; gap: 10px; }
+.job-scheduling-form label { display: grid; gap: 5px; font-size: 0.76rem; font-weight: 600; }
+.job-scheduling-form input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #d5dde5; border-radius: 8px; background: #fff; color: var(--ink); }
+.job-scheduling-form > .button { width: 100%; }
+.job-scheduling-panel .form-message { margin: 0; font-size: 0.78rem; }
 .invoice-conversion-card { display: grid; gap: 10px; margin: 18px 0; padding: 16px; border: 1px solid #f1ddce; border-radius: 10px; background: #fffaf6; }
 .invoice-conversion-card h3 { margin: -5px 0 0; font-family: Manrope, sans-serif; font-size: 0.96rem; }
 .invoice-conversion-card > p { margin: 0; font-size: 0.79rem; line-height: 1.5; }
@@ -400,6 +435,14 @@ tbody tr:last-child td { border-bottom: 0; }
   .invoice-actions { position: static; }
   .follow-up-item { align-items: flex-start; }
   .follow-up-item-date { text-align: right; }
+  .schedule-visit { grid-template-columns: 58px minmax(0, 1fr); gap: 9px; padding: 15px; }
+  .schedule-visit-time { font-size: 1rem; }
+  .job-status-actions { grid-column: 2; }
+  .job-status-buttons { justify-content: flex-start; }
+  .job-status-actions .form-message { margin-left: 0; }
+  .schedule-day-heading { flex-wrap: wrap; gap: 5px 10px; padding: 15px; }
+  .schedule-day-heading h2 { flex: 1 1 100%; }
+  .schedule-day-heading > span { margin-left: auto; }
   .quote-detail-heading { align-items: flex-start; }
   .quote-detail-heading > .badge { margin-top: 26px; }
   .dashboard-hero { min-height: 0; padding: 27px 23px; }

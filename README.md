@@ -10,13 +10,15 @@ For sent quotes, set an optional follow-up date from the quote details page. Due
 
 Accepted quotes can be converted once into invoice drafts. Conversion snapshots the accepted quote and business/client details, lets the business set a due date and required deposit, and supports marking the invoice as sent and recording manual partial/deposit payments. Invoice balances and overdue status are derived from the payment history. ProQuote does not collect customer invoice payments online in this version.
 
+Accepted quotes can also have one scheduled visit. The mobile-friendly agenda groups open visits by day and lets the business reschedule, start, complete, or cancel a visit. Visit dates and times are stored as local business values; ProQuote does not send visit reminders. Scheduling is separate from invoices and keeps tenant access protected by RLS.
+
 ## Local setup
 
 Requirements: Node.js 20+ and npm.
 
 1. Install dependencies with `npm install`.
 2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and anon key.
-3. Apply the SQL files in `supabase/migrations/` to your Supabase project in filename order. This includes the initial schema and later updates such as the Completed quote status, business quote logos, quote follow-up reminders, and quote-to-invoice workflow. You can use the Supabase SQL Editor or initialize/link the Supabase CLI (`supabase init`, `supabase link`, then `supabase db push`).
+3. Apply the SQL files in `supabase/migrations/` to your Supabase project in filename order. This includes the initial schema and later updates such as the Completed quote status, business quote logos, quote follow-up reminders, quote-to-invoice workflow, and job scheduling. You can use the Supabase SQL Editor or initialize/link the Supabase CLI (`supabase init`, `supabase link`, then `supabase db push`).
 4. In Supabase Auth, configure the site URL and redirect URL to include `http://localhost:3000/auth/callback`. Choose whether to require email confirmation.
 5. Run `npm run dev`, create a test account, and confirm that a business account is created automatically.
 

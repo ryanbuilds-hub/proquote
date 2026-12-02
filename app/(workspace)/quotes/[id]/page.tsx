@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { QuoteDetailActions } from "@/components/quote-detail-actions";
 import { InvoiceConversion } from "@/components/invoice-conversion";
+import { QuoteJobScheduling } from "@/components/job-scheduling";
 import { buildQuoteText, calculateQuote, formatEuro, parseMaterials } from "@/lib/quotes";
 import { requireWorkspace } from "@/lib/workspace";
 
@@ -30,6 +31,14 @@ export default async function QuoteDetailPage({
     .eq("quote_id", quote.id)
     .maybeSingle();
   if (invoiceError) throw new Error(`Could not check for an invoice: ${invoiceError.message}`);
+
+  const { data: existingJob, error: jobError } = await supabase
+    .from("scheduled_jobs")
+    .select("id,scheduled_date,scheduled_time,status")
+    .eq("business_id", business.id)
+    .eq("quote_id", quote.id)
+    .maybeSingle();
+  if (jobError) throw new Error(`Could not check for a scheduled visit: ${jobError.message}`);
 
   const clientResult = quote.client_id
     ? await supabase
@@ -71,6 +80,7 @@ export default async function QuoteDetailPage({
   );
   const visibleMaterials = materials.filter((material) => material.name || material.cost);
   const statusClass = `quote-status-${quote.status}`;
+  const quoteLocked = Boolean(existingInvoice || existingJob);
 
   return (
     <div className="page-content quote-detail-page">
@@ -162,11 +172,16 @@ export default async function QuoteDetailPage({
             <p className="eyebrow">Quote actions</p>
             <h2>Keep things moving</h2>
             <p className="muted">Update where this quote is at, or send the breakdown to your customer.</p>
-            {!existingInvoice && (
+            {!quoteLocked && (
               <Link className="button button-secondary button-full edit-quote-link" href={`/quotes/${quote.id}/edit`}>
                 Edit quote
               </Link>
             )}
+            <QuoteJobScheduling
+              quoteId={quote.id}
+              quoteAccepted={quote.status === "accepted"}
+              existingJob={existingJob}
+            />
             <InvoiceConversion
               quoteId={quote.id}
               quoteTotal={Number(quote.total)}
@@ -179,8 +194,8 @@ export default async function QuoteDetailPage({
               quoteNumber={quote.quote_number}
               currentStatus={quote.status}
               currentFollowUpDate={quote.follow_up_date}
-              canChangeStatus={!existingInvoice}
-              canChangeFollowUpDate={!existingInvoice}
+              canChangeStatus={!quoteLocked}
+              canChangeFollowUpDate={!quoteLocked}
               quoteText={quoteText}
             />
             <p className="note pdf-help">

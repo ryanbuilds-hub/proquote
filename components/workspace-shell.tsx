@@ -9,6 +9,7 @@ const links = [
   { href: "/dashboard", label: "Home", mobileLabel: "Home", symbol: "H" },
   { href: "/clients", label: "Clients", mobileLabel: "Clients", symbol: "C" },
   { href: "/quotes", label: "Quotes", mobileLabel: "Quotes", symbol: "Q" },
+  { href: "/schedule", label: "Schedule", mobileLabel: "Schedule", symbol: "S" },
   { href: "/invoices", label: "Invoices", mobileLabel: "Invoices", symbol: "I" },
   { href: "/settings", label: "Business profile", mobileLabel: "Profile", symbol: "B" },
   { href: "/billing", label: "Billing", mobileLabel: "Billing", symbol: "€" },

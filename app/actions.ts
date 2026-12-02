@@ -8,6 +8,13 @@ import type { Json } from "@/lib/database.types";
 import { invoicePaymentMethods, type InvoicePaymentMethod } from "@/lib/invoices";
 import { parseFollowUpDate } from "@/lib/quote-follow-up";
 import { isQuoteStatus } from "@/lib/quote-status";
+import {
+  canTransitionScheduledJob,
+  isScheduledJobStatus,
+  parseScheduleDate,
+  parseScheduleTime,
+  type ScheduledJobStatus,
+} from "@/lib/scheduling";
 import { requireWorkspace } from "@/lib/workspace";
 
 export type ActionResult = { ok: true; message?: string } | { ok: false; error: string };
@@ -238,6 +245,16 @@ export async function updateQuote(
   if (existingInvoice) {
     return { ok: false, error: "This accepted quote has an invoice and can no longer be edited." };
   }
+  const { data: existingJob, error: scheduleError } = await supabase
+    .from("scheduled_jobs")
+    .select("id")
+    .eq("business_id", business.id)
+    .eq("quote_id", quoteId)
+    .maybeSingle();
+  if (scheduleError) return { ok: false, error: `Could not check for a scheduled visit: ${scheduleError.message}` };
+  if (existingJob) {
+    return { ok: false, error: "This quote has a scheduled visit and can no longer be edited." };
+  }
 
   const parsed = parseQuoteForm(formData);
   if (!parsed.ok) return { ok: false, error: parsed.error };
@@ -283,6 +300,9 @@ export async function updateQuote(
     if (error.message === "invoice_quote_locked") {
       return { ok: false, error: "This accepted quote has an invoice and can no longer be edited." };
     }
+    if (error.message === "scheduled_quote_locked") {
+      return { ok: false, error: "This quote has a scheduled visit and can no longer be edited." };
+    }
     return { ok: false, error: `Could not update quote: ${error.message}` };
   }
   if (!data) return { ok: false, error: "Quote not found in your account." };
@@ -315,6 +335,16 @@ export async function updateQuoteStatus(
   if (existingInvoice) {
     return { ok: false, error: "This quote already has an invoice, so its status cannot be changed." };
   }
+  const { data: existingJob, error: scheduleError } = await supabase
+    .from("scheduled_jobs")
+    .select("id")
+    .eq("business_id", business.id)
+    .eq("quote_id", quoteId)
+    .maybeSingle();
+  if (scheduleError) return { ok: false, error: `Could not check for a scheduled visit: ${scheduleError.message}` };
+  if (existingJob) {
+    return { ok: false, error: "This quote has a scheduled visit, so its status cannot be changed." };
+  }
 
   const { data, error } = await supabase
     .from("quotes")
@@ -326,6 +356,9 @@ export async function updateQuoteStatus(
   if (error) {
     if (error.message === "invoice_quote_locked") {
       return { ok: false, error: "This quote already has an invoice, so its status cannot be changed." };
+    }
+    if (error.message === "scheduled_quote_locked") {
+      return { ok: false, error: "This quote has a scheduled visit, so its status cannot be changed." };
     }
     return { ok: false, error: `Could not update quote: ${error.message}` };
   }
@@ -369,6 +402,21 @@ export async function updateQuoteFollowUpDate(
       error: "This quote already has an invoice, so its follow-up reminder cannot be changed.",
     };
   }
+  const { data: existingJob, error: scheduleError } = await supabase
+    .from("scheduled_jobs")
+    .select("id")
+    .eq("business_id", business.id)
+    .eq("quote_id", quoteId)
+    .maybeSingle();
+  if (scheduleError) {
+    return { ok: false, error: `Could not check for a scheduled visit: ${scheduleError.message}` };
+  }
+  if (existingJob) {
+    return {
+      ok: false,
+      error: "This quote has a scheduled visit, so its follow-up reminder cannot be changed.",
+    };
+  }
 
   const { data, error } = await supabase
     .from("quotes")
@@ -384,6 +432,12 @@ export async function updateQuoteFollowUpDate(
         error: "This quote already has an invoice, so its follow-up reminder cannot be changed.",
       };
     }
+    if (error.message === "scheduled_quote_locked") {
+      return {
+        ok: false,
+        error: "This quote has a scheduled visit, so its follow-up reminder cannot be changed.",
+      };
+    }
     return { ok: false, error: `Could not save follow-up reminder: ${error.message}` };
   }
   if (!data) return { ok: false, error: "Quote not found in your account." };
@@ -395,6 +449,144 @@ export async function updateQuoteFollowUpDate(
     ok: true,
     message: followUpDate ? "Follow-up reminder saved." : "Follow-up reminder cleared.",
   };
+}
+
+export async function scheduleAcceptedQuote(
+  quoteId: string,
+  dateValue: string,
+  timeValue: string,
+): Promise<ActionResult> {
+  const { supabase, business } = await requirePaidWorkspace();
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(quoteId)) {
+    return { ok: false, error: "Invalid quote." };
+  }
+  if (typeof dateValue !== "string" || typeof timeValue !== "string") {
+    return { ok: false, error: "Choose a valid visit date and time." };
+  }
+
+  const scheduledDate = parseScheduleDate(dateValue);
+  const scheduledTime = parseScheduleTime(timeValue);
+  if (!scheduledDate || !scheduledTime) {
+    return { ok: false, error: "Choose a valid visit date and time." };
+  }
+
+  const { data: quote, error: quoteError } = await supabase
+    .from("quotes")
+    .select("id,status")
+    .eq("id", quoteId)
+    .eq("business_id", business.id)
+    .maybeSingle();
+  if (quoteError) return { ok: false, error: `Could not load quote: ${quoteError.message}` };
+  if (!quote) return { ok: false, error: "Quote not found in your account." };
+  if (quote.status !== "accepted") {
+    return { ok: false, error: "Only accepted quotes can be scheduled." };
+  }
+
+  const { data: existingJob, error: existingJobError } = await supabase
+    .from("scheduled_jobs")
+    .select("id,status")
+    .eq("business_id", business.id)
+    .eq("quote_id", quoteId)
+    .maybeSingle();
+  if (existingJobError) {
+    return { ok: false, error: `Could not check for an existing visit: ${existingJobError.message}` };
+  }
+  if (existingJob?.status === "completed") {
+    return { ok: false, error: "Completed visits cannot be rescheduled." };
+  }
+  if (existingJob?.status === "in_progress") {
+    return { ok: false, error: "A visit in progress cannot be rescheduled. Complete or cancel it first." };
+  }
+
+  const result = existingJob
+    ? await supabase
+        .from("scheduled_jobs")
+        .update({
+          scheduled_date: scheduledDate,
+          scheduled_time: scheduledTime,
+          status: "scheduled",
+        })
+        .eq("id", existingJob.id)
+        .eq("business_id", business.id)
+        .eq("status", existingJob.status)
+        .select("id")
+        .maybeSingle()
+    : await supabase
+        .from("scheduled_jobs")
+        .insert({
+          business_id: business.id,
+          quote_id: quoteId,
+          scheduled_date: scheduledDate,
+          scheduled_time: scheduledTime,
+        })
+        .select("id")
+        .maybeSingle();
+
+  if (result.error) {
+    const messages: Record<string, string> = {
+      schedule_requires_accepted_quote: "Only accepted quotes can be scheduled.",
+      scheduled_job_completed: "Completed visits cannot be rescheduled.",
+      scheduled_job_transition_invalid: "This visit can no longer be rescheduled.",
+    };
+    return { ok: false, error: messages[result.error.message] ?? `Could not save visit: ${result.error.message}` };
+  }
+  if (!result.data) return { ok: false, error: "The visit could not be saved. Refresh and try again." };
+
+  revalidatePath("/schedule");
+  revalidatePath(`/quotes/${quoteId}`);
+  revalidatePath("/quotes");
+  revalidatePath("/dashboard");
+  return { ok: true, message: existingJob ? "Visit rescheduled." : "Visit added to your schedule." };
+}
+
+export async function updateScheduledJobStatus(
+  jobId: string,
+  nextStatusValue: string,
+): Promise<ActionResult> {
+  const { supabase, business } = await requirePaidWorkspace();
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(jobId)) {
+    return { ok: false, error: "Invalid scheduled visit." };
+  }
+  if (typeof nextStatusValue !== "string" || !isScheduledJobStatus(nextStatusValue)) {
+    return { ok: false, error: "Choose a valid visit status." };
+  }
+  const nextStatus: ScheduledJobStatus = nextStatusValue;
+
+  const { data: currentJob, error: currentJobError } = await supabase
+    .from("scheduled_jobs")
+    .select("id,quote_id,status")
+    .eq("id", jobId)
+    .eq("business_id", business.id)
+    .maybeSingle();
+  if (currentJobError) {
+    return { ok: false, error: `Could not load scheduled visit: ${currentJobError.message}` };
+  }
+  if (!currentJob) return { ok: false, error: "Scheduled visit not found in your account." };
+  if (!isScheduledJobStatus(currentJob.status) || !canTransitionScheduledJob(currentJob.status, nextStatus)) {
+    return { ok: false, error: "That visit status change is not allowed. Refresh and try again." };
+  }
+
+  const { data, error } = await supabase
+    .from("scheduled_jobs")
+    .update({ status: nextStatus })
+    .eq("id", jobId)
+    .eq("business_id", business.id)
+    .eq("status", currentJob.status)
+    .select("id")
+    .maybeSingle();
+  if (error) {
+    const messages: Record<string, string> = {
+      scheduled_job_completed: "Completed visits cannot be changed.",
+      scheduled_job_transition_invalid: "That visit status change is not allowed.",
+    };
+    return { ok: false, error: messages[error.message] ?? `Could not update visit: ${error.message}` };
+  }
+  if (!data) return { ok: false, error: "This visit changed in another tab. Refresh and try again." };
+
+  revalidatePath("/schedule");
+  revalidatePath(`/quotes/${currentJob.quote_id}`);
+  revalidatePath("/dashboard");
+  return { ok: true, message: "Visit status updated." };
 }
 
 export type CreateInvoiceResult =
