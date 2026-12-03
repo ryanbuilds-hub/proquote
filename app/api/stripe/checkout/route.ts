@@ -52,7 +52,10 @@ export async function POST() {
       customer_email: business.email || user.email,
       client_reference_id: business.id,
       metadata: { business_id: business.id },
-      subscription_data: { metadata: { business_id: business.id } },
+      subscription_data: {
+        metadata: { business_id: business.id },
+        trial_period_days: 30,
+      },
       success_url: `${appUrl.replace(/\/$/, "")}/billing?checkout=success`,
       cancel_url: `${appUrl.replace(/\/$/, "")}/billing?checkout=cancelled`,
     });
