@@ -60,10 +60,15 @@ export function AuthForm({ configured }: { configured: boolean }) {
         <Link className="brand-lockup" href="/">
           <span className="brand-mark">P</span><span>ProQuote</span>
         </Link>
-        <p className="eyebrow">{mode === "signup" ? "Built for the job" : "Welcome back"}</p>
-        <h1>{mode === "signup" ? "Get your quoting in order." : "Sign in to ProQuote."}</h1>
+        <h1>
+          {mode === "signup"
+            ? "Quote jobs in a minute. Send them on WhatsApp."
+            : "Sign in to ProQuote."}
+        </h1>
         <p className="muted">
-          Keep client details, job estimates and business information together.
+          {mode === "signup"
+            ? "Built for Irish tradespeople, with VAT and euros handled."
+            : "Keep client details, job estimates and business information together."}
         </p>
 
         {!configured && (
@@ -105,6 +110,11 @@ export function AuthForm({ configured }: { configured: boolean }) {
           <button className="button button-primary button-full" disabled={!configured || busy}>
             {busy ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}
           </button>
+          {mode === "signup" && (
+            <p className="signup-pricing-note">
+              Free for your first month, then just €15 a month. Cancel anytime.
+            </p>
+          )}
         </form>
         <p className="auth-switch">
           {mode === "signup" ? "Already have an account?" : "New to ProQuote?"}{" "}
@@ -123,7 +133,6 @@ export function AuthForm({ configured }: { configured: boolean }) {
       </section>
       <aside className="auth-aside">
         <div className="auth-aside-inner">
-          <p className="eyebrow">Made for tradespeople</p>
           <h2>Less time chasing paperwork. More time on the tools.</h2>
           <ul>
             <li>One private folder for all your clients</li>
