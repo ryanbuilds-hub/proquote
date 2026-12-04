@@ -112,7 +112,7 @@ export function AuthForm({ configured }: { configured: boolean }) {
           </button>
           {mode === "signup" && (
             <p className="signup-pricing-note">
-              Free for your first month, then just €15 a month. Cancel anytime.
+              Free for your first 7 days, then just €15 a month. Cancel anytime.
             </p>
           )}
         </form>
