@@ -54,7 +54,7 @@ export async function POST() {
       metadata: { business_id: business.id },
       subscription_data: {
         metadata: { business_id: business.id },
-        trial_period_days: 30,
+        trial_period_days: 7,
       },
       success_url: `${appUrl.replace(/\/$/, "")}/billing?checkout=success`,
       cancel_url: `${appUrl.replace(/\/$/, "")}/billing?checkout=cancelled`,
