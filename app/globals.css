@@ -251,6 +251,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .schedule-page { max-width: 1000px; }
 .schedule-heading { align-items: flex-end; }
 .schedule-heading h1 { margin-bottom: 5px; }
+.schedule-heading-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.schedule-calendar-note { max-width: 65ch; margin: -19px 0 22px; color: var(--muted); font-size: 0.79rem; }
 .schedule-agenda { display: grid; gap: 25px; }
 .schedule-day { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .schedule-day-heading { display: flex; align-items: baseline; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
@@ -442,6 +444,9 @@ tbody tr:last-child td { border-bottom: 0; }
   .schedule-day-heading { flex-wrap: wrap; gap: 5px 10px; padding: 15px; }
   .schedule-day-heading h2 { flex: 1 1 100%; }
   .schedule-day-heading > span { margin-left: auto; }
+  .schedule-heading-actions { width: 100%; flex-direction: column; }
+  .schedule-heading-actions .button { width: 100%; }
+  .schedule-calendar-note { margin-top: -7px; }
   .quote-detail-heading { align-items: flex-start; }
   .quote-detail-heading > .badge { margin-top: 26px; }
   .dashboard-hero { min-height: 0; padding: 27px 23px; }
