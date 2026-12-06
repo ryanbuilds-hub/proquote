@@ -121,8 +121,8 @@ export default async function SchedulePage() {
 
       {calendarVisits.length > 0 && (
         <p className="schedule-calendar-note">
-          Export the visits shown here as one-hour appointments in local time. This is a
-          snapshot; download it again after changing your schedule.
+          The file includes client and quote details, with one-hour appointments in local time.
+          It is a snapshot; download it again after changing your schedule.
         </p>
       )}
 

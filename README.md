@@ -10,7 +10,7 @@ For sent quotes, set an optional follow-up date from the quote details page. Due
 
 Accepted quotes can be converted once into invoice drafts. Conversion snapshots the accepted quote and business/client details, lets the business set a due date and required deposit, and supports marking the invoice as sent and recording manual partial/deposit payments. Invoice balances and overdue status are derived from the payment history. ProQuote does not collect customer invoice payments online in this version.
 
-Accepted quotes can also have one scheduled visit. The mobile-friendly agenda groups open visits by day and lets the business reschedule, start, complete, or cancel a visit. Visit dates and times are stored as local business values; ProQuote does not send visit reminders. The schedule can be exported as a one-hour-per-visit `.ics` snapshot for importing into a calendar. Times are local, and the file should be downloaded again after schedule changes. Scheduling is separate from invoices and keeps tenant access protected by RLS.
+Accepted quotes can also have one scheduled visit. The mobile-friendly agenda groups open visits by day and lets the business reschedule, start, complete, or cancel a visit. Visit dates and times are stored as local business values; ProQuote does not send visit reminders. The schedule can be exported as a one-hour-per-visit `.ics` snapshot for importing into a calendar. It includes client and quote details, uses local times, and should be downloaded again after schedule changes. Scheduling is separate from invoices and keeps tenant access protected by RLS.
 
 ## Local setup
 
