@@ -33,7 +33,7 @@ comment on column public.quotes.sent_at is
 create unique index if not exists customer_reminder_quotes_business_id_id_idx
   on public.quotes (business_id, id);
 
-create table public.customer_reminder_events (
+create table if not exists public.customer_reminder_events (
   id uuid primary key default gen_random_uuid(),
   business_id uuid not null references public.businesses(id) on delete cascade,
   client_id uuid,
@@ -70,15 +70,15 @@ create table public.customer_reminder_events (
     on delete cascade
 );
 
-create index customer_reminder_events_business_created_idx
+create index if not exists customer_reminder_events_business_created_idx
   on public.customer_reminder_events (business_id, created_at desc);
-create unique index customer_reminder_quote_cycle_idx
+create unique index if not exists customer_reminder_quote_cycle_idx
   on public.customer_reminder_events (business_id, quote_id, quote_sent_at)
   where reminder_type = 'quote_acceptance';
-create unique index customer_reminder_invoice_due_idx
+create unique index if not exists customer_reminder_invoice_due_idx
   on public.customer_reminder_events (business_id, invoice_id)
   where reminder_type = 'invoice_due';
-create unique index customer_reminder_invoice_overdue_idx
+create unique index if not exists customer_reminder_invoice_overdue_idx
   on public.customer_reminder_events (business_id, invoice_id)
   where reminder_type = 'invoice_overdue';
 
@@ -86,6 +86,8 @@ alter table public.customer_reminder_events enable row level security;
 revoke all on public.customer_reminder_events from public, anon, authenticated;
 grant select, insert on public.customer_reminder_events to authenticated;
 
+drop policy if exists "Owners can read their customer reminder history"
+  on public.customer_reminder_events;
 create policy "Owners can read their customer reminder history"
 on public.customer_reminder_events for select to authenticated
 using (
@@ -93,6 +95,8 @@ using (
   and (select public.has_active_subscription())
 );
 
+drop policy if exists "Owners can record their customer reminders"
+  on public.customer_reminder_events;
 create policy "Owners can record their customer reminders"
 on public.customer_reminder_events for insert to authenticated
 with check (
