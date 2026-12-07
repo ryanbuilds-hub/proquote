@@ -22,6 +22,18 @@ export async function POST() {
   }
   if (!business) return NextResponse.json({ error: "Business account not found." }, { status: 404 });
 
+  const { data: isPlatformAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
+  if (adminError) {
+    console.error("Could not check platform owner access before checkout", adminError);
+    return NextResponse.json({ error: "Could not check your account access." }, { status: 500 });
+  }
+  if (isPlatformAdmin) {
+    return NextResponse.json(
+      { error: "Platform owner access does not require a subscription." },
+      { status: 409 },
+    );
+  }
+
   const { data: currentSubscription, error: subscriptionError } = await supabase
     .from("subscriptions")
     .select("status")

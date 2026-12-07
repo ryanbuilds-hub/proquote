@@ -85,6 +85,7 @@ export type Database = {
           total: number;
           status: QuoteStatus;
           follow_up_date: string | null;
+          sent_at: string | null;
           created_at: string;
           updated_at: string;
         },
@@ -105,6 +106,31 @@ export type Database = {
           total: number;
           status?: QuoteStatus;
           follow_up_date?: string | null;
+          sent_at?: string | null;
+        }
+      >;
+      customer_reminder_events: Table<
+        {
+          id: string;
+          business_id: string;
+          client_id: string | null;
+          quote_id: string | null;
+          invoice_id: string | null;
+          quote_sent_at: string | null;
+          reminder_type: "quote_acceptance" | "invoice_due" | "invoice_overdue";
+          recorded_by: string;
+          created_at: string;
+        },
+        {
+          id?: string;
+          business_id: string;
+          client_id?: string | null;
+          quote_id?: string | null;
+          invoice_id?: string | null;
+          quote_sent_at?: string | null;
+          reminder_type: "quote_acceptance" | "invoice_due" | "invoice_overdue";
+          recorded_by: string;
+          created_at?: string;
         }
       >;
       invoices: Table<

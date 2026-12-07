@@ -35,8 +35,8 @@ function getTodayInDublin(): string {
 }
 
 export default async function SchedulePage() {
-  const { supabase, business, isPaid } = await requireWorkspace();
-  if (!isPaid) redirect("/billing?required=1");
+  const { supabase, business, hasWorkspaceAccess } = await requireWorkspace();
+  if (!hasWorkspaceAccess) redirect("/billing?required=1");
 
   const { data: jobs, error: jobsError } = await supabase
     .from("scheduled_jobs")

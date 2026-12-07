@@ -3,8 +3,8 @@ import { QuoteCalculator } from "@/components/quote-calculator";
 import { requireWorkspace } from "@/lib/workspace";
 
 export default async function NewQuotePage() {
-  const { supabase, business, isPaid } = await requireWorkspace();
-  if (!isPaid) {
+  const { supabase, business, hasWorkspaceAccess } = await requireWorkspace();
+  if (!hasWorkspaceAccess) {
     return (
       <div className="page-content">
         <h1>Create a quote</h1>

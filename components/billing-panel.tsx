@@ -9,12 +9,14 @@ type Subscription = Database["public"]["Tables"]["subscriptions"]["Row"] | null;
 export function BillingPanel({
   configured,
   isPaid,
+  isOwnerAccess,
   subscription,
   required,
   checkoutState,
 }: {
   configured: boolean;
   isPaid: boolean;
+  isOwnerAccess: boolean;
   subscription: Subscription;
   required: boolean;
   checkoutState?: "success" | "cancelled";
@@ -49,7 +51,7 @@ export function BillingPanel({
             Checkout completed. ProQuote will unlock your workspace after the verified Stripe
             subscription webhook arrives.
           </span>
-          {!isPaid && (
+          {!isPaid && !isOwnerAccess && (
             <button className="button button-secondary" type="button" onClick={() => router.refresh()}>
               Refresh status
             </button>
@@ -59,16 +61,20 @@ export function BillingPanel({
       {checkoutState === "cancelled" && (
         <div className="notice notice-warm">Checkout was cancelled; no subscription was started.</div>
       )}
-      {required && (
+      {required && !isOwnerAccess && (
         <div className="notice notice-warm">
           An active Stripe subscription is required before you can use clients and saved quotes.
         </div>
       )}
       <div className="billing-status">
-        <span className="status-dot" data-active={isPaid} />
+        <span className="status-dot" data-active={isPaid || isOwnerAccess} />
         <div>
           <span className="muted">Current status</span>
-          <strong>{subscription?.status ?? "No subscription"}</strong>
+          <strong>
+            {isOwnerAccess
+              ? "Owner access"
+              : subscription?.status ?? "No subscription"}
+          </strong>
         </div>
       </div>
       {subscription?.current_period_end && (
@@ -77,22 +83,29 @@ export function BillingPanel({
           {subscription.cancel_at_period_end ? " · cancellation scheduled" : ""}
         </p>
       )}
-      <h2>{isPaid ? "Your workspace is active" : "Monthly plan"}</h2>
+      <h2>
+        {isOwnerAccess
+          ? "Your owner workspace is free"
+          : isPaid
+            ? "Your workspace is active"
+            : "Monthly plan"}
+      </h2>
       <p className="muted">
-        Your plan price is set in your Stripe account. Stripe securely handles payment
-        details and subscription management.
+        {isOwnerAccess
+          ? "Your platform-owner account has free access to its own workspace. Customer subscriptions and data remain separate."
+          : "Your plan price is set in your Stripe account. Stripe securely handles payment details and subscription management."}
       </p>
 
-      {!configured && (
+      {!configured && !isOwnerAccess && (
         <div className="notice notice-error">
           Billing is not live yet. Configure your Stripe secret key, monthly price ID and
           app URL, then add the webhook signing secret before taking payments.
         </div>
       )}
       {error && <p className="form-message error-text" role="alert">{error}</p>}
-      {configured && (
+      {configured && (!isOwnerAccess || subscription?.stripe_customer_id) && (
         <div className="button-row">
-          {isPaid ? (
+          {isPaid || isOwnerAccess ? (
             <button className="button button-primary" disabled={busy} onClick={() => startBilling("/api/stripe/portal")}>
               {busy ? "Opening Stripe…" : "Manage subscription"}
             </button>
@@ -103,10 +116,12 @@ export function BillingPanel({
           )}
         </div>
       )}
-      <p className="note">
-        Client and quote data stays in your account. Access is enabled only after a verified
-        Stripe subscription update.
-      </p>
+      {!isOwnerAccess && (
+        <p className="note">
+          Client and quote data stays in your account. Access is enabled only after a verified
+          Stripe subscription update.
+        </p>
+      )}
     </section>
   );
 }

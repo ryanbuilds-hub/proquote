@@ -6,7 +6,7 @@ The app uses Next.js, Supabase Auth/Postgres with row-level security (RLS), and 
 
 Saved quotes can be printed or saved as PDF from the quote details page; the printable layout includes the business, client, and itemized quote details.
 
-For sent quotes, set an optional follow-up date from the quote details page. Due and overdue reminders appear on the workspace dashboard; no email or SMS is sent.
+For sent quotes, set an optional follow-up date from the quote details page. Quotes without a chosen date become eligible for a response reminder three Dublin calendar days after sending. Unpaid sent invoices become eligible for a reminder on the due date and another once they are seven days overdue. The workspace dashboard and each quote or invoice detail page show due reminders and provider-visible history. WhatsApp messages open as prefilled drafts for the provider to send manually; ProQuote does not send messages automatically.
 
 Accepted quotes can be converted once into invoice drafts. Conversion snapshots the accepted quote and business/client details, lets the business set a due date and required deposit, and supports marking the invoice as sent and recording manual partial/deposit payments. Invoice balances and overdue status are derived from the payment history. ProQuote does not collect customer invoice payments online in this version.
 
@@ -18,7 +18,7 @@ Requirements: Node.js 20+ and npm.
 
 1. Install dependencies with `npm install`.
 2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and anon key.
-3. Apply the SQL files in `supabase/migrations/` to your Supabase project in filename order. This includes the initial schema and later updates such as the Completed quote status, business quote logos, quote follow-up reminders, quote-to-invoice workflow, and job scheduling. You can use the Supabase SQL Editor or initialize/link the Supabase CLI (`supabase init`, `supabase link`, then `supabase db push`).
+3. Apply the SQL files in `supabase/migrations/` to your Supabase project in filename order. This includes the initial schema and later updates such as the Completed quote status, business quote logos, quote follow-up reminders, quote-to-invoice workflow, job scheduling, and WhatsApp reminder tracking. Apply `20261207000000_add_customer_reminder_tracking.sql` before deploying this reminder feature; Vercel deployments do not apply Supabase migrations. You can use the Supabase SQL Editor or initialize/link the Supabase CLI (`supabase init`, `supabase link`, then `supabase db push`).
 4. In Supabase Auth, configure the site URL and redirect URL to include `http://localhost:3000/auth/callback`. Choose whether to require email confirmation.
 5. Run `npm run dev`, create a test account, and confirm that a business account is created automatically.
 
@@ -37,8 +37,8 @@ Checkout uses Stripe-hosted payment collection. Only webhook-signature-verified 
 ## Account isolation and platform owner
 
 - Each Supabase Auth user has one business account in this MVP. A signup trigger creates that account from the business name entered at registration.
-- The authenticated user's business ID is derived server-side. RLS policies independently restrict business data by owner and active subscription; client-supplied IDs do not grant access to another account.
-- Clients and quotes are inaccessible through RLS until subscription status is active or trialing. Canceling or losing a subscription blocks access without deleting records.
+- The authenticated user's business ID is derived server-side. RLS policies independently restrict business data by owner and subscription, with a limited owner exception for the platform owner's own workspace; client-supplied IDs do not grant access to another account.
+- Clients and quotes are inaccessible through RLS until subscription status is active or trialing, except for the designated platform owner’s own non-suspended workspace. Canceling or losing a customer subscription blocks access without deleting records.
 - Owner access is granted to one specific Supabase Auth user ID in the private `platform_owner` table. After creating your own account, run the following once in the Supabase SQL Editor, replacing the example with your account email:
 
   ```sql
@@ -49,7 +49,8 @@ Checkout uses Stripe-hosted payment collection. Only webhook-signature-verified 
   returning user_id;
   ```
 
-  Confirm one row is returned. The single-row table is inaccessible to normal app users; RLS checks the signed-in user against this allowlist for both the owner page and owner-only account controls. The owner dashboard can view business account details and Stripe status, and suspend/restore workspace access. Its policies and UI do not grant access to client or quote records. Running the SQL again for a different email transfers owner access to that one account.
+  Confirm one row is returned. The single-row table is inaccessible to normal app users; RLS checks the signed-in user against this allowlist for both the owner page and owner-only account controls. The owner dashboard can view business account details and Stripe status, and suspend/restore workspace access. It does not grant cross-business access to client or quote records. Running the SQL again for a different email transfers owner access to that one account.
+- The designated platform owner receives free access only to their own non-suspended workspace. This bypass does not expose customer client or quote records, and it does not change subscription requirements for customer businesses. Apply `supabase/migrations/20261207171000_allow_platform_owner_free_workspace.sql` to Supabase before deploying this change.
 - The app's in-product owner controls do not change Stripe subscription status. The verified Stripe webhook is the source of truth for billing.
 
 ## Environment variables

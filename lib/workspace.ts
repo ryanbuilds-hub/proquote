@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getWorkspaceAccess } from "@/lib/workspace-access";
 
 export async function requireWorkspace() {
   const supabase = await createClient();
@@ -31,14 +32,18 @@ export async function requireWorkspace() {
   const { data: isPlatformAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
   if (adminError) throw new Error(`Could not check platform owner access: ${adminError.message}`);
 
+  const access = getWorkspaceAccess({
+    isSuspended: business.is_suspended,
+    isPlatformAdmin,
+    subscriptionStatus: subscription?.status,
+  });
+
   return {
     supabase,
     user,
     business,
     subscription,
-    isPaid:
-      !business.is_suspended &&
-      (subscription?.status === "active" || subscription?.status === "trialing"),
+    ...access,
     isPlatformAdmin,
   };
 }

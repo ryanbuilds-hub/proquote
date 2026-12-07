@@ -3,9 +3,9 @@ import { requireWorkspace } from "@/lib/workspace";
 import Link from "next/link";
 
 export default async function ClientsPage() {
-  const { supabase, business, isPaid } = await requireWorkspace();
+  const { supabase, business, hasWorkspaceAccess } = await requireWorkspace();
 
-  if (!isPaid) {
+  if (!hasWorkspaceAccess) {
     return (
       <div className="page-content">
         <header className="page-heading">

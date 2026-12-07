@@ -6,7 +6,7 @@ export default async function BillingPage({
 }: {
   searchParams: Promise<{ required?: string; checkout?: string }>;
 }) {
-  const { business, subscription, isPaid } = await requireWorkspace();
+  const { business, subscription, isPaid, isOwnerAccess } = await requireWorkspace();
   const { required, checkout } = await searchParams;
   const stripeConfigured = Boolean(
     process.env.STRIPE_SECRET_KEY &&
@@ -28,6 +28,7 @@ export default async function BillingPage({
       <BillingPanel
         configured={stripeConfigured}
         isPaid={isPaid}
+        isOwnerAccess={isOwnerAccess}
         subscription={subscription}
         required={required === "1"}
         checkoutState={checkout === "success" || checkout === "cancelled" ? checkout : undefined}

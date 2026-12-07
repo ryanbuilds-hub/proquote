@@ -5,6 +5,14 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
+function getAuthErrorMessage(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  if (/load failed|failed to fetch|networkerror/i.test(message)) {
+    return "Could not reach the sign-in service. Check your connection and try again.";
+  }
+  return message || "Could not complete sign-in. Please try again.";
+}
+
 export function AuthForm({ configured }: { configured: boolean }) {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("signup");
@@ -18,40 +26,45 @@ export function AuthForm({ configured }: { configured: boolean }) {
     setBusy(true);
     setError("");
     setMessage("");
-    const formData = new FormData(event.currentTarget);
-    const email = String(formData.get("email") ?? "").trim();
-    const password = String(formData.get("password") ?? "");
-    const businessName = String(formData.get("business_name") ?? "").trim();
-    const supabase = createClient();
+    try {
+      const formData = new FormData(event.currentTarget);
+      const email = String(formData.get("email") ?? "").trim();
+      const password = String(formData.get("password") ?? "");
+      const businessName = String(formData.get("business_name") ?? "").trim();
+      const supabase = createClient();
 
-    if (mode === "signup") {
-      const { data, error: authError } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { business_name: businessName },
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      if (authError) {
-        setError(authError.message);
-      } else if (data.session) {
-        router.replace("/dashboard");
-        router.refresh();
+      if (mode === "signup") {
+        const { data, error: authError } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { business_name: businessName },
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
+          },
+        });
+        if (authError) {
+          setError(getAuthErrorMessage(authError));
+        } else if (data.session) {
+          router.replace("/dashboard");
+          router.refresh();
+        } else {
+          setMessage("Check your email to confirm your account, then come back to sign in.");
+          setMode("login");
+        }
       } else {
-        setMessage("Check your email to confirm your account, then come back to sign in.");
-        setMode("login");
+        const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+        if (authError) {
+          setError(getAuthErrorMessage(authError));
+        } else {
+          router.replace("/dashboard");
+          router.refresh();
+        }
       }
-    } else {
-      const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
-      if (authError) {
-        setError(authError.message);
-      } else {
-        router.replace("/dashboard");
-        router.refresh();
-      }
+    } catch (authError) {
+      setError(getAuthErrorMessage(authError));
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   return (
@@ -62,7 +75,7 @@ export function AuthForm({ configured }: { configured: boolean }) {
         </Link>
         <h1>
           {mode === "signup"
-            ? "Quote jobs in a minute. Send them on WhatsApp."
+            ? "Quote jobs in a minute."
             : "Sign in to ProQuote."}
         </h1>
         <p className="muted">
