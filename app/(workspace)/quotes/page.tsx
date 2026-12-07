@@ -3,9 +3,9 @@ import { requireWorkspace } from "@/lib/workspace";
 import { formatEuro } from "@/lib/quotes";
 
 export default async function QuotesPage() {
-  const { supabase, business, isPaid } = await requireWorkspace();
+  const { supabase, business, hasWorkspaceAccess } = await requireWorkspace();
 
-  if (!isPaid) {
+  if (!hasWorkspaceAccess) {
     return (
       <div className="page-content">
         <header className="page-heading">

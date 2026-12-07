@@ -24,7 +24,13 @@ import {
 } from "@/lib/quote-follow-up";
 
 export default async function DashboardPage() {
-  const { supabase, business, subscription, isPaid } = await requireWorkspace();
+  const {
+    supabase,
+    business,
+    subscription,
+    isOwnerAccess,
+    hasWorkspaceAccess,
+  } = await requireWorkspace();
   let clientCount = 0;
   let quoteCount = 0;
   const today = getTodayInDublin();
@@ -46,7 +52,7 @@ export default async function DashboardPage() {
     whatsappUrl: string | null;
   }[] = [];
 
-  if (isPaid) {
+  if (hasWorkspaceAccess) {
     const followUpCutoff = getFollowUpCutoff(today);
     const [clients, quotes, followUps, sentQuotes, dueInvoices] = await Promise.all([
       supabase
@@ -242,16 +248,16 @@ export default async function DashboardPage() {
       number: "02",
       label: "Save your first client",
       detail: "Keep customer contacts together in one private directory.",
-      href: isPaid ? "/clients" : "/billing",
-      action: isPaid ? (clientCount ? "Open clients" : "Add a client") : "Activate access",
+      href: hasWorkspaceAccess ? "/clients" : "/billing",
+      action: hasWorkspaceAccess ? (clientCount ? "Open clients" : "Add a client") : "Activate access",
       complete: clientCount > 0,
     },
     {
       number: "03",
       label: "Create your first quote",
       detail: "Price labour, materials and VAT, then share the estimate.",
-      href: isPaid ? "/quotes/new" : "/billing",
-      action: isPaid ? (quoteCount ? "New quote" : "Build a quote") : "Activate access",
+      href: hasWorkspaceAccess ? "/quotes/new" : "/billing",
+      action: hasWorkspaceAccess ? (quoteCount ? "New quote" : "Build a quote") : "Activate access",
       complete: quoteCount > 0,
     },
   ];
@@ -264,10 +270,10 @@ export default async function DashboardPage() {
           <h1>Good work starts<br />with a clear quote.</h1>
           <p>Welcome back, {business.name}. Your clients, job details and quotes are all in one place.</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href={isPaid ? "/quotes/new" : "/billing"}>
+            <Link className="button button-primary" href={hasWorkspaceAccess ? "/quotes/new" : "/billing"}>
               Create a quote <span aria-hidden="true">→</span>
             </Link>
-            <Link className="hero-text-link" href={isPaid ? "/clients" : "/billing"}>
+            <Link className="hero-text-link" href={hasWorkspaceAccess ? "/clients" : "/billing"}>
               Browse clients <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -289,7 +295,7 @@ export default async function DashboardPage() {
         </div>
       </header>
 
-      {!isPaid && (
+      {!hasWorkspaceAccess && (
         <section className="notice notice-warm">
           <div>
             <h2>Activate your ProQuote workspace</h2>
@@ -309,24 +315,26 @@ export default async function DashboardPage() {
         <article className="stat-card">
           <span className="stat-icon client-icon" aria-hidden="true">C</span>
           <span className="muted">Active clients</span>
-          <strong>{isPaid ? clientCount : "—"}</strong>
-          <Link href={isPaid ? "/clients" : "/billing"}>Open client directory</Link>
+          <strong>{hasWorkspaceAccess ? clientCount : "—"}</strong>
+          <Link href={hasWorkspaceAccess ? "/clients" : "/billing"}>Open client directory</Link>
         </article>
         <article className="stat-card">
           <span className="stat-icon quote-icon" aria-hidden="true">Q</span>
           <span className="muted">Saved quotes</span>
-          <strong>{isPaid ? quoteCount : "—"}</strong>
-          <Link href={isPaid ? "/quotes" : "/billing"}>View quote history</Link>
+          <strong>{hasWorkspaceAccess ? quoteCount : "—"}</strong>
+          <Link href={hasWorkspaceAccess ? "/quotes" : "/billing"}>View quote history</Link>
         </article>
         <article className="stat-card">
           <span className="stat-icon billing-icon" aria-hidden="true">£</span>
           <span className="muted">Subscription</span>
-          <strong className="stat-status">{subscription?.status ?? "Not active"}</strong>
+          <strong className="stat-status">
+            {isOwnerAccess ? "Owner access" : subscription?.status ?? "Not active"}
+          </strong>
           <Link href="/billing">Manage subscription</Link>
         </article>
       </section>
 
-      {isPaid && (
+      {hasWorkspaceAccess && (
         <section className="panel follow-up-panel" aria-labelledby="follow-up-heading">
           <div className="section-heading">
             <div>
@@ -371,7 +379,7 @@ export default async function DashboardPage() {
         </section>
       )}
 
-      {isPaid && (
+      {hasWorkspaceAccess && (
         <section className="panel customer-reminders-panel" aria-labelledby="customer-reminders-heading">
           <div className="section-heading">
             <div>

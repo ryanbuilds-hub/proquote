@@ -20,8 +20,8 @@ const statusLabels = {
 } as const;
 
 export default async function InvoicesPage() {
-  const { supabase, business, isPaid } = await requireWorkspace();
-  if (!isPaid) redirect("/billing?required=1");
+  const { supabase, business, hasWorkspaceAccess } = await requireWorkspace();
+  if (!hasWorkspaceAccess) redirect("/billing?required=1");
 
   const { data: invoices, error } = await supabase
     .from("invoices")

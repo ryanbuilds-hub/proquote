@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test lib/quotes.test.ts lib/business-logo.test.ts lib/quote-follow-up.test.ts lib/invoices.test.ts lib/scheduling.test.ts lib/calendar.test.ts lib/customer-reminders.test.ts",
+    "test": "tsx --test lib/quotes.test.ts lib/business-logo.test.ts lib/quote-follow-up.test.ts lib/invoices.test.ts lib/scheduling.test.ts lib/calendar.test.ts lib/customer-reminders.test.ts lib/workspace-access.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

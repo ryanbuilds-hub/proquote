@@ -43,9 +43,9 @@ function numberField(formData: FormData, key: string): number | null {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
 
-async function requirePaidWorkspace() {
+async function requireWorkspaceAccess() {
   const workspace = await requireWorkspace();
-  if (!workspace.isPaid) redirect("/billing?required=1");
+  if (!workspace.hasWorkspaceAccess) redirect("/billing?required=1");
   return workspace;
 }
 
@@ -145,7 +145,7 @@ function parseQuoteForm(formData: FormData): QuoteFormResult {
 }
 
 export async function createClientRecord(formData: FormData): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   const name = textField(formData, "name", 160);
   if (!name) return { ok: false, error: "Enter a client name." };
 
@@ -165,7 +165,7 @@ export async function createClientRecord(formData: FormData): Promise<ActionResu
 }
 
 export async function archiveClient(clientId: string): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f-]{36}$/i.test(clientId)) {
     return { ok: false, error: "Invalid client." };
   }
@@ -186,7 +186,7 @@ export async function archiveClient(clientId: string): Promise<ActionResult> {
 }
 
 export async function createQuote(formData: FormData): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   const parsed = parseQuoteForm(formData);
   if (!parsed.ok) return { ok: false, error: parsed.error };
   const quote = parsed.quote;
@@ -234,7 +234,7 @@ export async function updateQuote(
   quoteId: string,
   formData: FormData,
 ): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(quoteId)) {
     return { ok: false, error: "Invalid quote." };
   }
@@ -330,7 +330,7 @@ export async function updateQuoteStatus(
   quoteId: string,
   status: string,
 ): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(quoteId)) {
     return { ok: false, error: "Invalid quote." };
   }
@@ -386,7 +386,7 @@ export async function updateQuoteFollowUpDate(
   quoteId: string,
   value: string,
 ): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(quoteId)) {
     return { ok: false, error: "Invalid quote." };
   }
@@ -467,7 +467,7 @@ export async function recordCustomerReminderSent(
   reminderTypeValue: string,
   targetId: string,
 ): Promise<ActionResult> {
-  const { supabase, business, user } = await requirePaidWorkspace();
+  const { supabase, business, user } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(targetId)) {
     return { ok: false, error: "Invalid reminder target." };
   }
@@ -585,7 +585,7 @@ export async function scheduleAcceptedQuote(
   dateValue: string,
   timeValue: string,
 ): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(quoteId)) {
     return { ok: false, error: "Invalid quote." };
   }
@@ -672,7 +672,7 @@ export async function updateScheduledJobStatus(
   jobId: string,
   nextStatusValue: string,
 ): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(jobId)) {
     return { ok: false, error: "Invalid scheduled visit." };
   }
@@ -727,7 +727,7 @@ export async function createInvoiceFromAcceptedQuote(
   dueDateValue: string,
   depositValue: string,
 ): Promise<CreateInvoiceResult> {
-  const { supabase } = await requirePaidWorkspace();
+  const { supabase } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(quoteId)) {
     return { ok: false, error: "Invalid quote." };
   }
@@ -774,7 +774,7 @@ export async function createInvoiceFromAcceptedQuote(
 }
 
 export async function markInvoiceAsSent(invoiceId: string): Promise<ActionResult> {
-  const { supabase } = await requirePaidWorkspace();
+  const { supabase } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(invoiceId)) {
     return { ok: false, error: "Invalid invoice." };
   }
@@ -799,7 +799,7 @@ export async function recordInvoicePayment(
   invoiceId: string,
   formData: FormData,
 ): Promise<ActionResult> {
-  const { supabase, business } = await requirePaidWorkspace();
+  const { supabase, business } = await requireWorkspaceAccess();
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(invoiceId)) {
     return { ok: false, error: "Invalid invoice." };
   }

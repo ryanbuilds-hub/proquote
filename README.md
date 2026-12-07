@@ -37,8 +37,8 @@ Checkout uses Stripe-hosted payment collection. Only webhook-signature-verified 
 ## Account isolation and platform owner
 
 - Each Supabase Auth user has one business account in this MVP. A signup trigger creates that account from the business name entered at registration.
-- The authenticated user's business ID is derived server-side. RLS policies independently restrict business data by owner and active subscription; client-supplied IDs do not grant access to another account.
-- Clients and quotes are inaccessible through RLS until subscription status is active or trialing. Canceling or losing a subscription blocks access without deleting records.
+- The authenticated user's business ID is derived server-side. RLS policies independently restrict business data by owner and subscription, with a limited owner exception for the platform owner's own workspace; client-supplied IDs do not grant access to another account.
+- Clients and quotes are inaccessible through RLS until subscription status is active or trialing, except for the designated platform owner’s own non-suspended workspace. Canceling or losing a customer subscription blocks access without deleting records.
 - Owner access is granted to one specific Supabase Auth user ID in the private `platform_owner` table. After creating your own account, run the following once in the Supabase SQL Editor, replacing the example with your account email:
 
   ```sql
@@ -49,7 +49,8 @@ Checkout uses Stripe-hosted payment collection. Only webhook-signature-verified 
   returning user_id;
   ```
 
-  Confirm one row is returned. The single-row table is inaccessible to normal app users; RLS checks the signed-in user against this allowlist for both the owner page and owner-only account controls. The owner dashboard can view business account details and Stripe status, and suspend/restore workspace access. Its policies and UI do not grant access to client or quote records. Running the SQL again for a different email transfers owner access to that one account.
+  Confirm one row is returned. The single-row table is inaccessible to normal app users; RLS checks the signed-in user against this allowlist for both the owner page and owner-only account controls. The owner dashboard can view business account details and Stripe status, and suspend/restore workspace access. It does not grant cross-business access to client or quote records. Running the SQL again for a different email transfers owner access to that one account.
+- The designated platform owner receives free access only to their own non-suspended workspace. This bypass does not expose customer client or quote records, and it does not change subscription requirements for customer businesses. Apply `supabase/migrations/20261207171000_allow_platform_owner_free_workspace.sql` to Supabase before deploying this change.
 - The app's in-product owner controls do not change Stripe subscription status. The verified Stripe webhook is the source of truth for billing.
 
 ## Environment variables

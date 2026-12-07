@@ -36,8 +36,8 @@ export default async function InvoiceDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { supabase, business, isPaid } = await requireWorkspace();
-  if (!isPaid) redirect("/billing?required=1");
+  const { supabase, business, hasWorkspaceAccess } = await requireWorkspace();
+  if (!hasWorkspaceAccess) redirect("/billing?required=1");
 
   const { data: invoice, error } = await supabase
     .from("invoices")
