@@ -3,7 +3,17 @@ import { notFound, redirect } from "next/navigation";
 import { QuoteDetailActions } from "@/components/quote-detail-actions";
 import { InvoiceConversion } from "@/components/invoice-conversion";
 import { QuoteJobScheduling } from "@/components/job-scheduling";
+import {
+  CustomerReminderActions,
+  CustomerReminderHistory,
+} from "@/components/customer-reminder-actions";
 import { buildQuoteText, calculateQuote, formatEuro, parseMaterials } from "@/lib/quotes";
+import {
+  buildQuoteAcceptanceReminderMessage,
+  buildWhatsAppReminderUrl,
+  getQuoteAcceptanceReminderDate,
+  getTodayInDublin,
+} from "@/lib/customer-reminders";
 import { requireWorkspace } from "@/lib/workspace";
 
 export default async function QuoteDetailPage({
@@ -51,6 +61,42 @@ export default async function QuoteDetailPage({
   if (clientResult.error) {
     throw new Error(`Could not load quote client: ${clientResult.error.message}`);
   }
+
+  const { data: reminderEvents, error: reminderEventsError } = await supabase
+    .from("customer_reminder_events")
+    .select("id,reminder_type,created_at,quote_sent_at")
+    .eq("business_id", business.id)
+    .eq("quote_id", quote.id)
+    .order("created_at", { ascending: false })
+    .limit(10);
+  if (reminderEventsError) {
+    throw new Error(`Could not load customer reminder history: ${reminderEventsError.message}`);
+  }
+
+  const quoteReminderDate =
+    quote.status === "sent" && quote.sent_at
+      ? getQuoteAcceptanceReminderDate(quote.sent_at, quote.follow_up_date)
+      : null;
+  const quoteReminderDue = Boolean(quoteReminderDate && quoteReminderDate <= getTodayInDublin());
+  const quoteReminderAlreadyRecorded = (reminderEvents ?? []).some(
+    (event) =>
+      event.reminder_type === "quote_acceptance" &&
+      event.quote_sent_at !== null &&
+      Date.parse(event.quote_sent_at) === Date.parse(quote.sent_at ?? ""),
+  );
+  const quoteReminderUrl =
+    quoteReminderDue && !quoteReminderAlreadyRecorded && clientResult.data
+      ? buildWhatsAppReminderUrl(
+          clientResult.data.phone,
+          buildQuoteAcceptanceReminderMessage({
+            clientName: clientResult.data.name,
+            quoteNumber: quote.quote_number,
+            description: quote.description,
+            total: formatEuro(Number(quote.total)),
+            businessName: business.name,
+          }),
+        )
+      : null;
 
   const materials = parseMaterials(quote.materials);
   const businessLogoUrl = business.logo_path
@@ -182,6 +228,25 @@ export default async function QuoteDetailPage({
               quoteAccepted={quote.status === "accepted"}
               existingJob={existingJob}
             />
+            {quoteReminderDue && !quoteReminderAlreadyRecorded && (
+              <div className="customer-reminder-prompt">
+                <h3>Follow up on this quote</h3>
+                <p className="muted">
+                  The customer hasn’t accepted or declined yet. Send a WhatsApp reminder, then record it.
+                </p>
+                {quoteReminderUrl ? (
+                  <CustomerReminderActions
+                    targetId={quote.id}
+                    reminderType="quote_acceptance"
+                    whatsappUrl={quoteReminderUrl}
+                  />
+                ) : (
+                  <p className="customer-reminder-contact-note">
+                    Link a client to this quote before preparing a reminder.
+                  </p>
+                )}
+              </div>
+            )}
             <InvoiceConversion
               quoteId={quote.id}
               quoteTotal={Number(quote.total)}
@@ -207,6 +272,7 @@ export default async function QuoteDetailPage({
           </Link>
         </aside>
       </div>
+      <CustomerReminderHistory events={reminderEvents ?? []} />
     </div>
   );
 }

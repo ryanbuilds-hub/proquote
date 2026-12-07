@@ -5,7 +5,19 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { calculateQuote, type Material } from "@/lib/quotes";
 import type { Json } from "@/lib/database.types";
-import { invoicePaymentMethods, type InvoicePaymentMethod } from "@/lib/invoices";
+import {
+  getInvoiceBalance,
+  invoicePaymentMethods,
+  sumInvoicePayments,
+  type InvoicePaymentMethod,
+} from "@/lib/invoices";
+import {
+  getInvoiceReminderType,
+  getQuoteAcceptanceReminderDate,
+  getTodayInDublin,
+  isCustomerReminderType,
+  type CustomerReminderType,
+} from "@/lib/customer-reminders";
 import { parseFollowUpDate } from "@/lib/quote-follow-up";
 import { isQuoteStatus } from "@/lib/quote-status";
 import {
@@ -449,6 +461,123 @@ export async function updateQuoteFollowUpDate(
     ok: true,
     message: followUpDate ? "Follow-up reminder saved." : "Follow-up reminder cleared.",
   };
+}
+
+export async function recordCustomerReminderSent(
+  reminderTypeValue: string,
+  targetId: string,
+): Promise<ActionResult> {
+  const { supabase, business, user } = await requirePaidWorkspace();
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(targetId)) {
+    return { ok: false, error: "Invalid reminder target." };
+  }
+  if (!isCustomerReminderType(reminderTypeValue)) {
+    return { ok: false, error: "Choose a valid reminder type." };
+  }
+
+  const reminderType = reminderTypeValue;
+  const today = getTodayInDublin();
+  let event: {
+    business_id: string;
+    client_id: string | null;
+    quote_id: string | null;
+    invoice_id: string | null;
+    quote_sent_at: string | null;
+    reminder_type: CustomerReminderType;
+    recorded_by: string;
+  };
+
+  if (reminderType === "quote_acceptance") {
+    const { data: quote, error: quoteError } = await supabase
+      .from("quotes")
+      .select("id,client_id,status,sent_at,follow_up_date")
+      .eq("id", targetId)
+      .eq("business_id", business.id)
+      .maybeSingle();
+    if (quoteError) return { ok: false, error: `Could not verify quote: ${quoteError.message}` };
+    if (!quote || quote.status !== "sent" || !quote.sent_at) {
+      return { ok: false, error: "Only a sent quote can receive an acceptance reminder." };
+    }
+
+    const reminderDate = getQuoteAcceptanceReminderDate(quote.sent_at, quote.follow_up_date);
+    if (!reminderDate || reminderDate > today) {
+      return { ok: false, error: "This quote reminder is not due yet." };
+    }
+
+    event = {
+      business_id: business.id,
+      client_id: quote.client_id,
+      quote_id: quote.id,
+      invoice_id: null,
+      quote_sent_at: quote.sent_at,
+      reminder_type: reminderType,
+      recorded_by: user.id,
+    };
+  } else {
+    const { data: invoice, error: invoiceError } = await supabase
+      .from("invoices")
+      .select("id,quote_id,status,due_date,total")
+      .eq("id", targetId)
+      .eq("business_id", business.id)
+      .maybeSingle();
+    if (invoiceError) {
+      return { ok: false, error: `Could not verify invoice: ${invoiceError.message}` };
+    }
+    if (!invoice || invoice.status !== "sent") {
+      return { ok: false, error: "Only a sent invoice can receive a payment reminder." };
+    }
+
+    const dueReminderType = getInvoiceReminderType(invoice.due_date, today);
+    if (dueReminderType !== reminderType) {
+      return { ok: false, error: "This payment reminder is not due yet." };
+    }
+
+    const { data: payments, error: paymentError } = await supabase
+      .from("invoice_payments")
+      .select("amount")
+      .eq("business_id", business.id)
+      .eq("invoice_id", invoice.id);
+    if (paymentError) {
+      return { ok: false, error: `Could not check invoice payments: ${paymentError.message}` };
+    }
+    if (getInvoiceBalance(Number(invoice.total), sumInvoicePayments(
+      (payments ?? []).map((payment) => Number(payment.amount)),
+    )) <= 0) {
+      return { ok: false, error: "This invoice has already been paid." };
+    }
+
+    const { data: quote, error: quoteError } = await supabase
+      .from("quotes")
+      .select("client_id")
+      .eq("id", invoice.quote_id)
+      .eq("business_id", business.id)
+      .maybeSingle();
+    if (quoteError) return { ok: false, error: `Could not verify invoice client: ${quoteError.message}` };
+    if (!quote) return { ok: false, error: "The invoice’s quote could not be found." };
+
+    event = {
+      business_id: business.id,
+      client_id: quote.client_id,
+      quote_id: null,
+      invoice_id: invoice.id,
+      quote_sent_at: null,
+      reminder_type: reminderType,
+      recorded_by: user.id,
+    };
+  }
+
+  const { error } = await supabase.from("customer_reminder_events").insert(event);
+  if (error) {
+    if (error.code === "23505") {
+      return { ok: false, error: "This reminder has already been recorded." };
+    }
+    return { ok: false, error: `Could not record reminder: ${error.message}` };
+  }
+
+  revalidatePath("/dashboard");
+  if (event.quote_id) revalidatePath(`/quotes/${event.quote_id}`);
+  if (event.invoice_id) revalidatePath(`/invoices/${event.invoice_id}`);
+  return { ok: true, message: "Reminder recorded as sent." };
 }
 
 export async function scheduleAcceptedQuote(

@@ -1,8 +1,18 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { InvoiceActions, paymentMethodLabels } from "@/components/invoice-actions";
+import {
+  CustomerReminderActions,
+  CustomerReminderHistory,
+} from "@/components/customer-reminder-actions";
 import { requireWorkspace } from "@/lib/workspace";
 import { calculateQuote, formatEuro } from "@/lib/quotes";
+import {
+  buildInvoiceReminderMessage,
+  buildWhatsAppReminderUrl,
+  getInvoiceReminderType,
+  getTodayInDublin,
+} from "@/lib/customer-reminders";
 import {
   formatInvoiceDate,
   getInvoiceBalance,
@@ -46,6 +56,17 @@ export default async function InvoiceDetailPage({
     .order("paid_on", { ascending: false });
   if (paymentError) throw new Error(`Could not load invoice payments: ${paymentError.message}`);
 
+  const { data: reminderEvents, error: reminderEventsError } = await supabase
+    .from("customer_reminder_events")
+    .select("id,reminder_type,created_at")
+    .eq("business_id", business.id)
+    .eq("invoice_id", invoice.id)
+    .order("created_at", { ascending: false })
+    .limit(10);
+  if (reminderEventsError) {
+    throw new Error(`Could not load customer reminder history: ${reminderEventsError.message}`);
+  }
+
   const snapshot = parseInvoiceSnapshot({
     business: invoice.business_snapshot,
     client: invoice.client_snapshot,
@@ -63,7 +84,8 @@ export default async function InvoiceDetailPage({
   const calculation = calculateQuote(input);
   const total = Number(invoice.total);
   const amountPaid = sumInvoicePayments((payments ?? []).map((payment) => Number(payment.amount)));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getTodayInDublin();
+  const balance = getInvoiceBalance(total, amountPaid);
   const displayStatus = getInvoiceDisplayStatus({
     status: invoice.status,
     total,
@@ -75,6 +97,27 @@ export default async function InvoiceDetailPage({
   const logoUrl = business.logo_path
     ? supabase.storage.from("business-logos").getPublicUrl(business.logo_path).data.publicUrl
     : null;
+  const reminderType =
+    invoice.status === "sent" && balance > 0
+      ? getInvoiceReminderType(invoice.due_date, today)
+      : null;
+  const reminderAlreadyRecorded = reminderEvents?.some(
+    (event) => event.reminder_type === reminderType,
+  ) ?? false;
+  const invoiceReminderUrl =
+    reminderType && !reminderAlreadyRecorded && snapshot.client
+      ? buildWhatsAppReminderUrl(
+          snapshot.client.phone,
+          buildInvoiceReminderMessage({
+            clientName: snapshot.client.name,
+            invoiceNumber: invoice.invoice_number,
+            balance: formatEuro(balance),
+            dueDate: formatInvoiceDate(invoice.due_date),
+            overdue: reminderType === "invoice_overdue",
+            businessName: business.name,
+          }),
+        )
+      : null;
 
   return (
     <div className="page-content invoice-detail-page">
@@ -173,9 +216,30 @@ export default async function InvoiceDetailPage({
               </div>
             )}
           </section>
+          <CustomerReminderHistory events={reminderEvents ?? []} />
         </main>
 
         <aside className="invoice-actions">
+          {reminderType && !reminderAlreadyRecorded && (
+            <section className="panel customer-reminder-prompt">
+              <p className="eyebrow">WhatsApp follow-up</p>
+              <h2>{reminderType === "invoice_overdue" ? "Payment is 7+ days overdue" : "Payment is due"}</h2>
+              <p className="muted">
+                Open a prefilled message, send it yourself, then record the reminder.
+              </p>
+              {invoiceReminderUrl ? (
+                <CustomerReminderActions
+                  targetId={invoice.id}
+                  reminderType={reminderType}
+                  whatsappUrl={invoiceReminderUrl}
+                />
+              ) : (
+                <p className="customer-reminder-contact-note">
+                  Customer contact details are unavailable for this invoice.
+                </p>
+              )}
+            </section>
+          )}
           <InvoiceActions
             invoiceId={invoice.id}
             invoiceNumber={invoice.invoice_number}

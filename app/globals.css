@@ -248,6 +248,31 @@ tbody tr:last-child td { border-bottom: 0; }
 .follow-up-item-date { justify-items: end; flex: 0 0 auto; }
 .follow-up-overdue .badge { border-color: #f2c4bf; background: #fff7f6; color: #a43e35; }
 .follow-up-today .badge { border-color: #f5d5c3; background: #fff9f5; color: #a95129; }
+.customer-reminders-panel { margin-top: 24px; }
+.customer-reminder-list { display: grid; }
+.customer-reminder-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; border-top: 1px solid var(--line); }
+.customer-reminder-item:first-child { padding-top: 0; border-top: 0; }
+.customer-reminder-copy { display: grid; min-width: 0; gap: 5px; }
+.customer-reminder-copy .badge { width: fit-content; }
+.customer-reminder-copy h3 { margin: 0; font-size: 0.94rem; }
+.customer-reminder-copy h3 a { color: var(--ink); text-decoration: none; }
+.customer-reminder-copy h3 a:hover { color: var(--accent-dark); text-decoration: underline; }
+.customer-reminder-copy p, .customer-reminder-copy time { margin: 0; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.customer-reminder-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.customer-reminder-actions .button { white-space: nowrap; }
+.customer-reminder-actions .form-message { flex-basis: 100%; margin: 0; font-size: 0.78rem; }
+.customer-reminder-contact-note { max-width: 27ch; margin: 0; color: var(--muted); font-size: 0.78rem; }
+.customer-reminder-history { margin-top: 20px; }
+.customer-reminder-history .section-heading { margin-bottom: 12px; }
+.customer-reminder-history .section-heading h2 { margin: 0; }
+.customer-reminder-history-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.customer-reminder-history-list li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); color: #526175; font-size: 0.82rem; }
+.customer-reminder-history-list li:first-child { border-top: 0; }
+.customer-reminder-history-list time { flex: 0 0 auto; color: var(--muted); }
+.customer-reminder-prompt { display: grid; gap: 9px; margin: 17px 0; }
+.customer-reminder-prompt h3, .customer-reminder-prompt h2, .customer-reminder-prompt p { margin: 0; }
+.customer-reminder-prompt h2 { font-size: 1rem; }
+.customer-reminder-prompt .customer-reminder-actions { justify-content: flex-start; }
 .schedule-page { max-width: 1000px; }
 .schedule-heading { align-items: flex-end; }
 .schedule-heading h1 { margin-bottom: 5px; }
@@ -436,6 +461,11 @@ tbody tr:last-child td { border-bottom: 0; }
   .invoice-actions { position: static; }
   .follow-up-item { align-items: flex-start; }
   .follow-up-item-date { text-align: right; }
+  .customer-reminder-item { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .customer-reminder-actions { width: 100%; justify-content: flex-start; }
+  .customer-reminder-actions .button { width: 100%; }
+  .customer-reminder-history-list li { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .customer-reminder-prompt .customer-reminder-actions { width: 100%; }
   .schedule-visit { grid-template-columns: 58px minmax(0, 1fr); gap: 9px; padding: 15px; }
   .schedule-visit-time { font-size: 1rem; }
   .job-status-actions { grid-column: 2; }
