@@ -62,7 +62,7 @@ export function AuthForm({ configured }: { configured: boolean }) {
         </Link>
         <h1>
           {mode === "signup"
-            ? "Quote jobs in a minute. Send them on WhatsApp."
+            ? "Quote jobs in a minute."
             : "Sign in to ProQuote."}
         </h1>
         <p className="muted">
