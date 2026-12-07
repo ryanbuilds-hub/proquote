@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { CalendarExportButton } from "@/components/calendar-export-button";
 import { ScheduledJobStatusActions } from "@/components/job-scheduling";
+import type { CalendarExportVisit } from "@/lib/calendar";
 import {
   formatScheduleDate,
   formatScheduleTime,
@@ -93,6 +95,16 @@ export default async function SchedulePage() {
     groups.set(visit.date, day);
   }
   const today = getTodayInDublin();
+  const calendarVisits: CalendarExportVisit[] = visits.map(
+    ({ id, date, time, quoteNumber, description, clientName }) => ({
+      id,
+      date,
+      time,
+      quoteNumber,
+      description,
+      clientName,
+    }),
+  );
 
   return (
     <div className="page-content schedule-page">
@@ -101,8 +113,18 @@ export default async function SchedulePage() {
           <h1>Schedule</h1>
           <p className="muted">Your visits, grouped by day.</p>
         </div>
-        <Link className="button button-primary" href="/quotes">Find an accepted quote</Link>
+        <div className="schedule-heading-actions">
+          {calendarVisits.length > 0 && <CalendarExportButton visits={calendarVisits} />}
+          <Link className="button button-primary" href="/quotes">Find an accepted quote</Link>
+        </div>
       </header>
+
+      {calendarVisits.length > 0 && (
+        <p className="schedule-calendar-note">
+          The file includes client and quote details, with one-hour appointments in local time.
+          It is a snapshot; download it again after changing your schedule.
+        </p>
+      )}
 
       {groups.size ? (
         <div className="schedule-agenda">
