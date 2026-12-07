@@ -22,12 +22,16 @@ begin
 end;
 $$;
 
+drop trigger if exists quotes_track_sent_at on public.quotes;
 create trigger quotes_track_sent_at
 before insert or update on public.quotes
 for each row execute function public.track_quote_sent_at();
 
 comment on column public.quotes.sent_at is
   'Timestamp for the current sent cycle, maintained by the database when quote status changes to sent.';
+
+create unique index if not exists customer_reminder_quotes_business_id_id_idx
+  on public.quotes (business_id, id);
 
 create table public.customer_reminder_events (
   id uuid primary key default gen_random_uuid(),
