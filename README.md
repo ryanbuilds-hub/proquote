@@ -18,7 +18,7 @@ Requirements: Node.js 20+ and npm.
 
 1. Install dependencies with `npm install`.
 2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and anon key.
-3. Apply the SQL files in `supabase/migrations/` to your Supabase project in filename order. This includes the initial schema and later updates such as the Completed quote status, business quote logos, quote follow-up reminders, quote-to-invoice workflow, job scheduling, and WhatsApp reminder tracking. Apply `20261207000000_add_customer_reminder_tracking.sql` before deploying this reminder feature; Vercel deployments do not apply Supabase migrations. You can use the Supabase SQL Editor or initialize/link the Supabase CLI (`supabase init`, `supabase link`, then `supabase db push`).
+3. Apply the required SQL files in `supabase/migrations/` to your Supabase project in filename order. This includes the initial schema and later updates such as the Completed quote status, business quote logos, quote follow-up reminders, quote-to-invoice workflow, job scheduling, and WhatsApp reminder tracking. The iCloud migration is an **unverified preview draft**: do not apply it to production. Vercel deployments do not apply Supabase migrations. You can use the Supabase SQL Editor or initialize/link the Supabase CLI (`supabase init`, `supabase link`, then `supabase db push`); check the target and pending migrations before pushing.
 4. In Supabase Auth, configure the site URL and redirect URL to include `http://localhost:3000/auth/callback`. Choose whether to require email confirmation.
 5. Run `npm run dev`, create a test account, and confirm that a business account is created automatically.
 
@@ -61,13 +61,59 @@ See `.env.example` for names and harmless placeholders:
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Browser/server | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser/server | Supabase public anon key; RLS remains mandatory |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Stripe webhook writes; bypasses RLS |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Stripe webhook and calendar worker writes; bypasses RLS |
+| `ICLOUD_SYNC_ENABLED` | Server only | Calendar sync feature switch; defaults to `false` |
+| `ICLOUD_CREDENTIALS_KEY` | Server only | 32-byte encryption key encoded as 64 hexadecimal characters |
+| `ICLOUD_SYNC_SECRET` | Server only | Separate 32-byte hexadecimal bearer secret for the scheduler endpoint |
+| `GOOGLE_CALENDAR_SYNC_ENABLED` | Server only | Google Calendar sync feature switch; defaults to `false` |
+| `GOOGLE_CALENDAR_CLIENT_ID` | Server only | Google OAuth web-application client ID |
+| `GOOGLE_CALENDAR_CLIENT_SECRET` | Server only | Google OAuth web-application client secret |
+| `GOOGLE_CALENDAR_CREDENTIALS_KEY` | Server only | Independent 32-byte key for Google OAuth refresh-token encryption |
+| `GOOGLE_CALENDAR_SYNC_SECRET` | Server only | Independent 32-byte bearer secret for the Google calendar scheduler |
 | `STRIPE_SECRET_KEY` | Server only | Checkout and billing portal |
 | `STRIPE_WEBHOOK_SECRET` | Server only | Verifies Stripe event signatures |
 | `STRIPE_MONTHLY_PRICE_ID` | Server only | Recurring monthly Stripe Price |
-| `NEXT_PUBLIC_APP_URL` | Server/config | Stripe redirect origin |
+| `NEXT_PUBLIC_APP_URL` | Server/config | App origin for Stripe redirects and the Google OAuth callback |
 
 Use test-mode Stripe keys until you've verified checkout, webhook delivery, subscription cancellation, and access gating end to end. Provide production environment values through your hosting provider's secret manager, not source control.
+
+## Calendar sync (preview only)
+
+Google Calendar sync is in development and disabled until separately configured and verified. The UI, OAuth flow, Google Calendar API adapter, isolated worker route, and draft migration are implemented locally. The migration has not been applied to any Supabase project; no OAuth credentials or scheduler have been configured. Keep `GOOGLE_CALENDAR_SYNC_ENABLED=false` until Preview setup and real-account testing are complete.
+
+The Google OAuth flow requests offline access for the narrow event-management and calendar-list scopes. In Google Cloud, enable the Google Calendar API, configure an OAuth consent screen and Web application client, and set its authorised redirect URI to `https://<preview-origin>/api/google-calendar/callback`. During External-app testing, Google test-user grants expire after seven days; production access may require OAuth verification. Add the client ID, secret, an independent random encryption key and scheduler secret only to the isolated Preview environment. Apply `20261216170000_add_google_calendar_sync.sql` only after confirming the complete prerequisite migrations and exact project. Do not schedule `/api/cron/google-calendar` until the migration, Google OAuth, storage and Preview-only secrets are verified. The OAuth credentials use the shared AES-GCM helper with Google-specific authenticated context and an independent key.
+
+The iCloud connection, worker, and migration have not yet been verified against a real iCloud account or the Preview Supabase project. Keep `ICLOUD_SYNC_ENABLED=false` in production and do not schedule the endpoint there until a separate test calendar and isolated Preview environment have passed end-to-end testing. The normal `.ics` export remains available without sync.
+
+The intended flow connects one iCloud calendar using an Apple app-specific password. That password can grant broader account access than the selected calendar. The app encrypts it with `ICLOUD_CREDENTIALS_KEY`, uses it only on the server, and removes the saved credential on disconnect; users must separately revoke the password in their Apple Account. Loss of the encryption key makes stored connections unreadable; changing it requires disconnecting and reconnecting accounts. Keep a protected backup and never reuse the scheduler secret as the encryption key.
+
+Only ProQuote-created visits are linked. Their date and start time sync in either direction; edits to other event details remain in iCloud. The worker does not import unrelated events, cancel visits when an event is deleted, or reschedule in-progress/completed visits. Deleted events, simultaneous edits, unsupported calendar edits, and ambiguous Irish daylight-saving times are flagged for review. A scheduled visit deleted from iCloud can be explicitly recreated from the schedule review panel. Sync timing depends on the external scheduler and provider availability; five minutes is a target, not a guarantee.
+
+For an isolated iCloud Preview test, first review the migration and confirm the exact Supabase project before applying `20261216000000_add_icloud_calendar_sync.sql`. Generate two **different** random 32-byte hexadecimal secrets locally and store them as Preview-only server environment values; never paste credentials or secrets into chat or source control. Configure `ICLOUD_SYNC_ENABLED=true` only in that isolated environment. Verify `pg_cron`, `pg_net`, Vault, HTTP timeouts, hosting limits and billing/terms before scheduling; the free Vercel Hobby cron cannot run every few minutes and Hobby is not for commercial use.
+
+The worker accepts an authenticated `POST` at `/api/cron/icloud`; no browser needs to be open. One possible Preview schedule uses Supabase Vault entries named `proquote_icloud_worker_url` (the full Preview endpoint URL) and `proquote_icloud_worker_secret` (the same value as `ICLOUD_SYNC_SECRET`). After creating those entries securely, a database administrator can review and run:
+
+```sql
+select cron.schedule(
+  'proquote-icloud-preview',
+  '* * * * *',
+  $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'proquote_icloud_worker_url'),
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'proquote_icloud_worker_secret')
+    ),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );
+  $$
+);
+```
+
+This wakes the worker every minute to drain a backlog; a completed calendar is normally due again after five minutes. Confirm the installed `pg_net` version supports this timeout and monitor scheduled runs, HTTP responses, sync errors, backlog, and hosting costs. Confirm creation, rescheduling in both directions, deletion review, simultaneous edits, disconnect/revocation, subscription suspension, retries, and DST behavior with test accounts before considering rollout. Avoid `DEBUG=tsdav:*` when connecting calendars; discovery rejects that logging mode to avoid exposing account information.
+
+The Google worker uses the same Supabase lease/RLS-aware work model and scheduled endpoint pattern, with its own migration, credentials, feature flag and bearer secret. It shares the one-way ownership rule: only events explicitly linked to ProQuote jobs are reconciled; unrelated calendar events are never imported or modified. If Preview has `pg_cron`, `pg_net`, and Vault configured and you have stored a distinct Google worker URL and secret in Vault, the reviewed scheduler call follows the iCloud example above with the job name `proquote-google-calendar-preview`, URL secret `proquote_google_worker_url`, and bearer secret `proquote_google_worker_secret`. Do not reuse the iCloud secret.
 
 ## Publish and add to a phone
 
