@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState, useTransition } from "react";
+import { FormEvent, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { archiveClient, createClientRecord } from "@/app/actions";
 
@@ -19,6 +19,15 @@ export function ClientManager({ clients }: { clients: Client[] }) {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [search, setSearch] = useState("");
+  const visibleClients = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase("en-IE");
+    if (!query) return clients;
+    return clients.filter((client) =>
+      [client.name, client.email, client.phone, client.address, client.notes]
+        .some((value) => value.toLocaleLowerCase("en-IE").includes(query)),
+    );
+  }, [clients, search]);
 
   async function addClient(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,15 +76,35 @@ export function ClientManager({ clients }: { clients: Client[] }) {
           <button className="button button-primary" disabled={isPending}>Save client</button>
         </form>
       </section>
-      <section className="panel">
-        <div className="section-heading">
-          <div><h2>Client directory</h2><p className="muted">{clients.length} active {clients.length === 1 ? "client" : "clients"}</p></div>
+      <section className="panel client-directory">
+        <div className="client-directory-heading">
+          <div>
+            <h2>Client directory</h2>
+            <p className="muted" aria-live="polite">
+              {search.trim()
+                ? `${visibleClients.length} of ${clients.length} clients`
+                : `${clients.length} active ${clients.length === 1 ? "client" : "clients"}`}
+            </p>
+          </div>
+          {clients.length > 0 && (
+            <label className="client-search">
+              <span className="visually-hidden">Search clients</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search clients"
+              />
+            </label>
+          )}
         </div>
         {clients.length === 0 ? (
           <p className="empty-inline">Your saved clients will appear here.</p>
+        ) : visibleClients.length === 0 ? (
+          <p className="empty-inline">No clients match that search. Try a name, phone number or address.</p>
         ) : (
           <div className="client-list">
-            {clients.map((client) => (
+            {visibleClients.map((client) => (
               <article className="client-card" key={client.id}>
                 <div>
                   <h3>{client.name}</h3>

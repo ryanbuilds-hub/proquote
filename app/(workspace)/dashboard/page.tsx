@@ -41,7 +41,7 @@ export default async function DashboardPage() {
     total: number;
     follow_up_date: string;
   }[] = [];
-  let customerReminders: {
+  const customerReminders: {
     id: string;
     type: CustomerReminderType;
     clientName: string;
@@ -265,34 +265,36 @@ export default async function DashboardPage() {
   return (
     <div className="page-content">
       <header className="dashboard-hero">
-        <div>
-          <p className="hero-kicker"><span className="hero-spark">✦</span> YOUR PROQUOTE WORKSPACE</p>
-          <h1>Good work starts<br />with a clear quote.</h1>
-          <p>Welcome back, {business.name}. Your clients, job details and quotes are all in one place.</p>
+        <div className="dashboard-hero-copy">
+          <h1>Good work starts with a clear quote.</h1>
+          <p>Welcome back, {business.name}. Keep your clients, quotes and follow-ups organised in one place.</p>
           <div className="hero-actions">
             <Link className="button button-primary" href={hasWorkspaceAccess ? "/quotes/new" : "/billing"}>
-              Create a quote <span aria-hidden="true">→</span>
+              {hasWorkspaceAccess ? "Create a quote" : "Activate workspace"} <span aria-hidden="true">→</span>
             </Link>
             <Link className="hero-text-link" href={hasWorkspaceAccess ? "/clients" : "/billing"}>
               Browse clients <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
-        <div className="hero-illustration" aria-hidden="true">
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
-          <div className="quote-preview">
-            <div className="preview-top"><span className="preview-logo">P</span><span className="preview-lines"><i /><i /></span><span className="preview-dot" /></div>
-            <span className="preview-label">JOB ESTIMATE</span>
-            <strong>Kitchen tap<br />replacement</strong>
-            <div className="preview-rule" />
-            <div className="preview-row"><span>Labour &amp; materials</span><b>€343.50</b></div>
-            <div className="preview-total"><span>TOTAL</span><strong>€389.87</strong></div>
-            <span className="preview-chip"><span /> Ready to share</span>
-          </div>
-          <span className="hero-floating floating-one">✓ Client saved</span>
-          <span className="hero-floating floating-two">€ Quote ready</span>
-        </div>
+        <aside className="dashboard-workspace-summary" aria-labelledby="workspace-overview-heading">
+          <h2 id="workspace-overview-heading">Workspace overview</h2>
+          <dl>
+            <div>
+              <dt><Link href={hasWorkspaceAccess ? "/clients" : "/billing"}>Active clients</Link></dt>
+              <dd>{hasWorkspaceAccess ? clientCount : "—"}</dd>
+            </div>
+            <div>
+              <dt><Link href={hasWorkspaceAccess ? "/quotes" : "/billing"}>Saved quotes</Link></dt>
+              <dd>{hasWorkspaceAccess ? quoteCount : "—"}</dd>
+            </div>
+            <div>
+              <dt>Access</dt>
+              <dd>{isOwnerAccess ? "Owner access" : subscription?.status ?? "Not active"}</dd>
+            </div>
+          </dl>
+          <Link className="dashboard-summary-link" href="/billing">Billing and access <span aria-hidden="true">→</span></Link>
+        </aside>
       </header>
 
       {!hasWorkspaceAccess && (
@@ -311,34 +313,10 @@ export default async function DashboardPage() {
         </section>
       )}
 
-      <section className="stat-grid">
-        <article className="stat-card">
-          <span className="stat-icon client-icon" aria-hidden="true">C</span>
-          <span className="muted">Active clients</span>
-          <strong>{hasWorkspaceAccess ? clientCount : "—"}</strong>
-          <Link href={hasWorkspaceAccess ? "/clients" : "/billing"}>Open client directory</Link>
-        </article>
-        <article className="stat-card">
-          <span className="stat-icon quote-icon" aria-hidden="true">Q</span>
-          <span className="muted">Saved quotes</span>
-          <strong>{hasWorkspaceAccess ? quoteCount : "—"}</strong>
-          <Link href={hasWorkspaceAccess ? "/quotes" : "/billing"}>View quote history</Link>
-        </article>
-        <article className="stat-card">
-          <span className="stat-icon billing-icon" aria-hidden="true">£</span>
-          <span className="muted">Subscription</span>
-          <strong className="stat-status">
-            {isOwnerAccess ? "Owner access" : subscription?.status ?? "Not active"}
-          </strong>
-          <Link href="/billing">Manage subscription</Link>
-        </article>
-      </section>
-
       {hasWorkspaceAccess && (
         <section className="panel follow-up-panel" aria-labelledby="follow-up-heading">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Stay on top of quotes</p>
               <h2 id="follow-up-heading">Follow-up reminders</h2>
               <p className="muted">Sent quotes due today, overdue, or due in the next seven days.</p>
             </div>
@@ -383,7 +361,6 @@ export default async function DashboardPage() {
         <section className="panel customer-reminders-panel" aria-labelledby="customer-reminders-heading">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">WhatsApp follow-ups</p>
               <h2 id="customer-reminders-heading">Customer reminders</h2>
               <p className="muted">
                 Quotes: after three days or your chosen follow-up date. Invoices: on the due date
@@ -437,7 +414,6 @@ export default async function DashboardPage() {
       <section className="getting-started">
         <div className="getting-started-heading">
           <div>
-            <p className="eyebrow">A quick tour</p>
             <h2>Your next steps</h2>
             <p className="muted">Three simple steps to get your workspace ready.</p>
           </div>

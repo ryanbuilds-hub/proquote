@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">Try ProQuote against a real workday</title>
+  <desc id="description">A closing slide inviting a tradesperson to discuss client details, quoting and follow-through, then walk through one sample job.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .soft { fill: #c8d3dd; }
+      .orange { fill: #ff9a66; }
+      .dark { fill: #172a3a; }
+      .muted { fill: #586b79; }
+      .green { fill: #24744f; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#172a3a"/>
+  <rect width="1920" height="16" fill="#ed7137"/>
+  <circle cx="1580" cy="520" r="380" fill="#1b3146"/>
+  <circle cx="1580" cy="520" r="285" fill="none" stroke="#30485d" stroke-width="2"/>
+
+  <g aria-label="ProQuote brand">
+    <rect x="76" y="68" width="52" height="52" rx="14" fill="#ed7137"/>
+    <text x="102" y="105" text-anchor="middle" font-size="31" font-weight="700">P</text>
+    <text x="145" y="104" font-size="28" font-weight="700" letter-spacing="-.8">ProQuote</text>
+  </g>
+
+  <g aria-label="Closing invitation">
+    <text x="76" y="306" font-size="68" font-weight="700" letter-spacing="-2.5">
+      <tspan x="76" dy="0">Could this fit</tspan>
+      <tspan x="76" dy="82">the way you work?</tspan>
+    </text>
+    <text x="80" y="500" font-size="26" class="soft">
+      <tspan x="80" dy="0">Let's walk through one sample job and see</tspan>
+      <tspan x="80" dy="39">what would make the workflow more useful.</tspan>
+    </text>
+    <rect x="80" y="628" width="413" height="68" rx="11" fill="#ed7137"/>
+    <text x="286" y="672" text-anchor="middle" font-size="20" font-weight="700">Share your feedback</text>
+    <text x="80" y="936" font-size="16" class="soft">A CONVERSATION, NOT A COMMITMENT</text>
+  </g>
+
+  <g aria-label="Three discussion prompts">
+    <rect x="1120" y="260" width="610" height="510" rx="20" fill="#f2f5f4"/>
+    <text x="1172" y="326" font-size="15" font-weight="700" letter-spacing="1" class="muted">START WITH YOUR WORKFLOW</text>
+    <path d="M1202 410v252" stroke="#d6b49f" stroke-width="3"/>
+
+    <circle cx="1202" cy="416" r="23" fill="#b94d20"/>
+    <path d="M1192 424v-2a10 10 0 0 1 20 0v2M1202 410a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+    <text x="1250" y="410" font-size="21" font-weight="700" class="dark">Client details</text>
+    <text x="1250" y="439" font-size="16" class="muted">Where do you keep them today?</text>
+
+    <circle cx="1202" cy="536" r="23" fill="#b94d20"/>
+    <path d="M1193 524h13l6 6v19h-19zM1206 524v6h6M1197 540h10M1197 546h10" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="1250" y="530" font-size="21" font-weight="700" class="dark">Quoting</text>
+    <text x="1250" y="559" font-size="16" class="muted">Which part takes the most effort?</text>
+
+    <circle cx="1202" cy="656" r="23" fill="#24744f"/>
+    <path d="M1192 646h20v20h-20zM1197 652h10M1197 658h10" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="1250" y="650" font-size="21" font-weight="700" class="dark">Follow-through</text>
+    <text x="1250" y="679" font-size="16" class="muted">How do you track what is still due?</text>
+  </g>
+
+  <path d="M1034 517h57m-17-17 17 17-17 17" fill="none" stroke="#ff9a66" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="1844" y="1012" text-anchor="end" font-size="16" class="soft">ProQuote · Product walkthrough</text>
+</svg>

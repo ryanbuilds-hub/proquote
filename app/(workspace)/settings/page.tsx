@@ -28,7 +28,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     <div className="page-content narrow-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Workspace settings</p>
           <h1>Business details</h1>
           <p className="muted">Your business details appear on quotes you share, and your logo appears on printable quotes and PDFs.</p>
         </div>
@@ -56,7 +55,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <section className="settings-section">
         <header className="page-heading">
           <div>
-            <p className="eyebrow">Account security</p>
             <h2>Change password</h2>
             <p className="muted">Confirm your current password before choosing a new one.</p>
           </div>

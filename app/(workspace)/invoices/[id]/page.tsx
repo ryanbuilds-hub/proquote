@@ -199,7 +199,7 @@ export default async function InvoiceDetailPage({
           </section>
 
           <section className="panel invoice-payment-history">
-            <div className="section-heading"><div><p className="eyebrow">Manual payment records</p><h2>Payment history</h2></div></div>
+            <div className="section-heading"><div><h2>Payment history</h2></div></div>
             {!payments?.length ? (
               <p className="empty-inline">No payments recorded yet.</p>
             ) : (

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">ProQuote pitch: keep job details together</title>
+  <desc id="description">A title slide introducing ProQuote as a workspace for tradespeople to keep client details, quotes, and invoice tracking together.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .soft { fill: #c8d3dd; }
+      .orange { fill: #ff9a66; }
+      .dark { fill: #172a3a; }
+      .muted-dark { fill: #586b79; }
+      .green { fill: #24744f; }
+    </style>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="17" flood-color="#07111b" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#172a3a"/>
+  <rect width="1920" height="16" fill="#ed7137"/>
+  <circle cx="1810" cy="106" r="205" fill="#1d3348"/>
+  <circle cx="1810" cy="106" r="138" fill="none" stroke="#30485d" stroke-width="2"/>
+
+  <g aria-label="ProQuote brand">
+    <rect x="76" y="70" width="52" height="52" rx="14" fill="#ed7137"/>
+    <text x="102" y="107" text-anchor="middle" font-size="31" font-weight="700">P</text>
+    <text x="145" y="106" font-size="28" font-weight="700" letter-spacing="-.8">ProQuote</text>
+    <text x="1844" y="102" text-anchor="end" font-size="16" font-weight="700" letter-spacing="1.4" class="soft">A WORKSPACE FOR TRADESPEOPLE</text>
+  </g>
+
+  <g aria-label="Pitch headline">
+    <text x="76" y="305" font-size="70" font-weight="700" letter-spacing="-2.8">
+      <tspan x="76" dy="0">Keep the job moving.</tspan>
+      <tspan x="76" dy="88">Keep the details together.</tspan>
+    </text>
+    <text x="80" y="508" font-size="28" class="soft">
+      <tspan x="80" dy="0">Customer records, clear quotes and invoice tracking</tspan>
+      <tspan x="80" dy="42">in one practical workspace.</tspan>
+    </text>
+    <path d="M80 636h450" stroke="#ed7137" stroke-width="4" stroke-linecap="round"/>
+    <text x="80" y="685" font-size="19" font-weight="700" letter-spacing=".8" class="orange">QUOTE · ORGANISE · FOLLOW THROUGH</text>
+    <text x="80" y="957" font-size="17" class="soft">PROQUOTE · PRODUCT WALKTHROUGH</text>
+  </g>
+
+  <g aria-label="A job moves from client to quote to invoice">
+    <rect x="1008" y="190" width="780" height="730" rx="22" fill="#f2f5f4" filter="url(#shadow)"/>
+    <text x="1060" y="249" font-size="15" font-weight="700" letter-spacing="1.2" class="muted-dark">ONE JOB, THREE CONNECTED STEPS</text>
+    <path d="M1117 343v427" stroke="#d7a98f" stroke-width="3"/>
+
+    <circle cx="1117" cy="365" r="27" fill="#b94d20"/>
+    <path d="M1107 373v-2a10 10 0 0 1 20 0v2M1117 359a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+    <rect x="1160" y="309" width="565" height="120" rx="13" fill="#ffffff" stroke="#dce4e3"/>
+    <text x="1190" y="352" font-size="15" font-weight="700" letter-spacing=".7" class="muted-dark">CUSTOMER</text>
+    <text x="1190" y="389" font-size="25" font-weight="700" class="dark">Keep client details close</text>
+    <text x="1190" y="414" font-size="16" class="muted-dark">A saved record, ready for the next job.</text>
+
+    <circle cx="1117" cy="574" r="27" fill="#b94d20"/>
+    <path d="M1108 561h13l6 6v20h-19zM1121 561v7h6M1112 575h10M1112 581h10" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="1160" y="486" width="565" height="174" rx="13" fill="#ffffff" stroke="#dce4e3"/>
+    <text x="1190" y="529" font-size="15" font-weight="700" letter-spacing=".7" class="muted-dark">QUOTE</text>
+    <text x="1190" y="567" font-size="25" font-weight="700" class="dark">Make the price easy to follow</text>
+    <path d="M1190 587h497" stroke="#dce4e3"/>
+    <text x="1190" y="619" font-size="16" class="muted-dark">Labour · materials · VAT · total</text>
+    <rect x="1582" y="600" width="105" height="37" rx="18" fill="#fff2e9"/>
+    <text x="1635" y="624" text-anchor="middle" font-size="14" font-weight="700" class="orange">SHARE</text>
+
+    <circle cx="1117" cy="792" r="27" fill="#24744f"/>
+    <path d="M1107 780h20v24l-5-3-5 3-5-3-5 3zM1112 787h10M1112 793h10" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="1160" y="715" width="565" height="132" rx="13" fill="#ffffff" stroke="#dce4e3"/>
+    <text x="1190" y="758" font-size="15" font-weight="700" letter-spacing=".7" class="muted-dark">INVOICE</text>
+    <text x="1190" y="796" font-size="25" font-weight="700" class="dark">Track the balance</text>
+    <text x="1190" y="822" font-size="16" class="muted-dark">Carry accepted work through to payment records.</text>
+  </g>
+</svg>

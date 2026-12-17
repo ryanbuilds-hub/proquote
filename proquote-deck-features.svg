@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">The practical tools inside ProQuote</title>
+  <desc id="description">An overview of ProQuote's client directory, quote calculator, saved quote history and invoice balance tracking.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172a3a; }
+      .muted { fill: #586b79; }
+      .orange { fill: #b94d20; }
+      .white { fill: #ffffff; }
+      .green { fill: #24744f; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+  <rect width="1920" height="16" fill="#b94d20"/>
+  <rect x="0" y="0" width="600" height="1080" fill="#172a3a"/>
+
+  <g aria-label="Slide heading">
+    <rect x="76" y="66" width="50" height="50" rx="14" fill="#ed7137"/>
+    <text x="101" y="101" text-anchor="middle" font-size="29" font-weight="700" class="white">P</text>
+    <text x="143" y="100" font-size="27" font-weight="700" letter-spacing="-.7" class="white">ProQuote</text>
+    <text x="76" y="300" font-size="53" font-weight="700" letter-spacing="-2" class="white">
+      <tspan x="76" dy="0">A practical set</tspan>
+      <tspan x="76" dy="66">of tools for the</tspan>
+      <tspan x="76" dy="66">whole job.</tspan>
+    </text>
+    <text x="80" y="563" font-size="22" class="white">
+      <tspan x="80" dy="0">Keep the day-to-day essentials</tspan>
+      <tspan x="80" dy="34">together, from first contact to</tspan>
+      <tspan x="80" dy="34">invoice follow-through.</tspan>
+    </text>
+    <path d="M80 726h360" stroke="#ed7137" stroke-width="4" stroke-linecap="round"/>
+    <text x="80" y="778" font-size="18" font-weight="700" letter-spacing=".8" fill="#ff9a66">BUILT AROUND EVERYDAY JOBS</text>
+    <text x="80" y="961" font-size="16" fill="#c8d3dd">ProQuote · Product walkthrough</text>
+  </g>
+
+  <g aria-label="Product features">
+    <text x="690" y="142" font-size="16" font-weight="700" letter-spacing="1.2" class="orange">WHAT YOU CAN DO</text>
+    <text x="690" y="202" font-size="40" font-weight="700" letter-spacing="-1.2">The essentials, in one workspace.</text>
+
+    <path d="M690 273h1138" stroke="#dce4e3" stroke-width="2"/>
+    <circle cx="728" cy="344" r="25" fill="#fff2e9"/>
+    <path d="M717 353v-2a11 11 0 0 1 22 0v2M728 337a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" fill="none" stroke="#b94d20" stroke-linecap="round" stroke-width="2"/>
+    <text x="782" y="338" font-size="25" font-weight="700">Client directory</text>
+    <text x="782" y="374" font-size="18" class="muted">Save customer details in a place you can return to.</text>
+    <path d="M690 420h1138" stroke="#dce4e3" stroke-width="2"/>
+
+    <circle cx="728" cy="491" r="25" fill="#fff2e9"/>
+    <path d="M718 478h14l7 7v20h-21zM732 478v7h7M722 495h11M722 501h11" fill="none" stroke="#b94d20" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="782" y="485" font-size="25" font-weight="700">Quote calculator</text>
+    <text x="782" y="521" font-size="18" class="muted">Price labour, call-out and materials markup; apply Irish VAT.</text>
+    <path d="M690 567h1138" stroke="#dce4e3" stroke-width="2"/>
+
+    <circle cx="728" cy="638" r="25" fill="#fff2e9"/>
+    <path d="M717 628h22v20h-22zM722 634h12M722 640h12" fill="none" stroke="#b94d20" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="782" y="632" font-size="25" font-weight="700">Saved quotes and sharing</text>
+    <text x="782" y="668" font-size="18" class="muted">Keep quote history and share the estimate with your customer.</text>
+    <path d="M690 714h1138" stroke="#dce4e3" stroke-width="2"/>
+
+    <circle cx="728" cy="785" r="25" fill="#e7f4ec"/>
+    <path d="M717 773h22v25h-22zM722 780h12M722 786h12M722 792h8" fill="none" stroke="#24744f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="782" y="779" font-size="25" font-weight="700">Invoices and balance tracking</text>
+    <text x="782" y="815" font-size="18" class="muted">Create an invoice from accepted work and track what remains due.</text>
+    <path d="M690 861h1138" stroke="#dce4e3" stroke-width="2"/>
+
+    <text x="690" y="929" font-size="16" class="muted">A focused workflow—not a promise of automatic payment collection.</text>
+  </g>
+</svg>

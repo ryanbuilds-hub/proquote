@@ -28,7 +28,6 @@ export default async function NewQuotePage() {
     <div className="page-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Quote builder</p>
           <h1>Price the job</h1>
           <p className="muted">Calculate labour, call-out, materials, markup and VAT.</p>
         </div>

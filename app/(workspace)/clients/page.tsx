@@ -9,7 +9,7 @@ export default async function ClientsPage() {
     return (
       <div className="page-content">
         <header className="page-heading">
-          <div><p className="eyebrow">Directory</p><h1>Your clients</h1></div>
+          <div><h1>Your clients</h1></div>
         </header>
         <section className="panel empty-state">
           <h2>Client directory is part of your paid workspace</h2>
@@ -32,7 +32,6 @@ export default async function ClientsPage() {
     <div className="page-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Directory</p>
           <h1>Your clients</h1>
           <p className="muted">Keep your customer details ready for the next job.</p>
         </div>

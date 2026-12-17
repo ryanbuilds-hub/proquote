@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">A job has more than one hand-off</title>
+  <desc id="description">A connected view of the customer, pricing and follow-through details that move with a tradesperson's job.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172a3a; }
+      .muted { fill: #586b79; }
+      .orange { fill: #b94d20; }
+      .white { fill: #ffffff; }
+      .green { fill: #24744f; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#f2f5f4"/>
+  <rect width="1920" height="16" fill="#b94d20"/>
+
+  <g aria-label="Slide heading">
+    <rect x="76" y="66" width="50" height="50" rx="14" fill="#b94d20"/>
+    <text x="101" y="101" text-anchor="middle" font-size="29" font-weight="700" class="white">P</text>
+    <text x="143" y="100" font-size="27" font-weight="700" letter-spacing="-.7">ProQuote</text>
+    <text x="76" y="211" font-size="60" font-weight="700" letter-spacing="-2.4">A job has more than one hand-off.</text>
+    <text x="80" y="264" font-size="26" class="muted">Customer details, pricing and follow-through all belong to the same piece of work.</text>
+  </g>
+
+  <g aria-label="A single job moves through three connected stages">
+    <path d="M242 556h1436" stroke="#d7a98f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M242 556h1436" stroke="#b94d20" stroke-width="2" stroke-dasharray="4 17" stroke-linecap="round"/>
+
+    <circle cx="282" cy="556" r="38" fill="#b94d20"/>
+    <path d="M268 569v-3a14 14 0 0 1 28 0v3M282 547a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2.5"/>
+    <text x="106" y="389" font-size="17" font-weight="700" letter-spacing=".8" class="orange">THE CUSTOMER</text>
+    <text x="106" y="438" font-size="31" font-weight="700">Keep the record</text>
+    <text x="106" y="483" font-size="19" class="muted">Contact and job details</text>
+    <text x="106" y="512" font-size="19" class="muted">ready when you need them.</text>
+
+    <circle cx="960" cy="556" r="38" fill="#b94d20"/>
+    <path d="M948 538h16l8 8v28h-24zM964 538v8h8M953 558h14M953 565h14" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+    <text x="784" y="389" font-size="17" font-weight="700" letter-spacing=".8" class="orange">THE QUOTE</text>
+    <text x="784" y="438" font-size="31" font-weight="700">Show the price</text>
+    <text x="784" y="483" font-size="19" class="muted">Labour, call-out, materials</text>
+    <text x="784" y="512" font-size="19" class="muted">markup and VAT together.</text>
+
+    <circle cx="1638" cy="556" r="38" fill="#24744f"/>
+    <path d="M1625 539h26v35h-26zM1631 549h14M1631 557h14M1631 565h9" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+    <text x="1462" y="389" font-size="17" font-weight="700" letter-spacing=".8" class="green">WHAT HAPPENS NEXT</text>
+    <text x="1462" y="438" font-size="31" font-weight="700">Follow it through</text>
+    <text x="1462" y="483" font-size="19" class="muted">Create an invoice from</text>
+    <text x="1462" y="512" font-size="19" class="muted">accepted work; track its balance.</text>
+  </g>
+
+  <g aria-label="Presenter transition">
+    <rect x="76" y="731" width="1768" height="160" rx="18" fill="#172a3a"/>
+    <text x="124" y="795" font-size="27" font-weight="700" class="white">ProQuote keeps the key details connected as the job moves forward.</text>
+    <text x="124" y="842" font-size="19" class="white">Next: a fictional example showing the customer, quote and invoice in one flow.</text>
+    <path d="M1744 811h54m-17-17 17 17-17 17" fill="none" stroke="#ff9a66" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <text x="1844" y="1012" text-anchor="end" font-size="15" class="muted">ProQuote · Product walkthrough</text>
+</svg>
