@@ -25,7 +25,6 @@ export default async function AdminPage() {
     <div className="page-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Platform owner</p>
           <h1>Business accounts</h1>
           <p className="muted">
             View account and Stripe status. This dashboard cannot access client or quote records.

@@ -136,7 +136,6 @@ export default async function QuoteDetailPage({
 
       <header className="quote-detail-heading">
         <div>
-          <p className="eyebrow">Saved quote</p>
           <h1>{quote.description}</h1>
           <p className="muted">
             {quote.quote_number} · Created {new Date(quote.created_at).toLocaleDateString("en-IE")}
@@ -188,7 +187,7 @@ export default async function QuoteDetailPage({
 
           <section className="panel detail-breakdown">
             <div className="section-heading">
-              <div><p className="eyebrow">Price breakdown</p><h2>What’s included</h2></div>
+              <div><h2>What’s included</h2></div>
             </div>
             <div className="detail-line"><span>Labour · {input.hours} hours at {formatEuro(input.hourlyRate)}/hr</span><strong>{formatEuro(calculation.labour)}</strong></div>
             {input.callOutFee > 0 && (

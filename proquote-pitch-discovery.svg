@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">ProQuote pitch: start with their workflow</title>
+  <desc id="description">Three discovery questions to ask a tradesperson about client details, quoting, and payment follow-up before showing the product.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172a3a; }
+      .muted { fill: #586b79; }
+      .orange { fill: #b94d20; }
+      .white { fill: #ffffff; }
+      .green { fill: #24744f; }
+    </style>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="9" stdDeviation="15" flood-color="#172a3a" flood-opacity=".08"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#f2f5f4"/>
+  <rect width="1920" height="16" fill="#b94d20"/>
+  <g aria-label="Slide heading">
+    <rect x="76" y="65" width="50" height="50" rx="14" fill="#b94d20"/>
+    <text x="101" y="100" text-anchor="middle" font-size="29" font-weight="700" class="white">P</text>
+    <text x="143" y="99" font-size="27" font-weight="700" letter-spacing="-.7">ProQuote</text>
+    <text x="76" y="200" font-size="57" font-weight="700" letter-spacing="-2.1">Start with their workflow.</text>
+    <text x="80" y="248" font-size="26" class="muted">Ask a few useful questions before you explain the product.</text>
+    <rect x="1514" y="72" width="330" height="46" rx="23" fill="#fff2e9"/>
+    <text x="1679" y="101" text-anchor="middle" font-size="15" font-weight="700" letter-spacing=".8" class="orange">DISCUSSION STARTER</text>
+  </g>
+
+  <g aria-hidden="true">
+    <path d="M232 737h1455" fill="none" stroke="#dce4e3" stroke-width="8" stroke-linecap="round"/>
+    <path d="M232 737h1455" fill="none" stroke="#b94d20" stroke-width="2" stroke-dasharray="5 17" stroke-linecap="round"/>
+  </g>
+
+  <g aria-label="Question one: customer details">
+    <circle cx="244" cy="737" r="34" fill="#b94d20"/>
+    <path d="M231 747v-3a13 13 0 0 1 26 0v3M244 730a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2.4"/>
+    <rect x="76" y="358" width="460" height="324" rx="17" fill="#ffffff" stroke="#dce4e3" filter="url(#shadow)"/>
+    <text x="112" y="407" font-size="14" font-weight="700" letter-spacing="1" class="orange">WHEN A CUSTOMER GETS IN TOUCH</text>
+    <text x="112" y="467" font-size="28" font-weight="700">
+      <tspan x="112" dy="0">Where do you keep</tspan>
+      <tspan x="112" dy="36">their details?</tspan>
+    </text>
+    <path d="M112 537h386" stroke="#dce4e3"/>
+    <text x="112" y="578" font-size="17" class="muted">
+      <tspan x="112" dy="0">Listen for what they need to find</tspan>
+      <tspan x="112" dy="25">again when the next job comes in.</tspan>
+    </text>
+  </g>
+
+  <g aria-label="Question two: pricing a quote">
+    <circle cx="960" cy="737" r="34" fill="#b94d20"/>
+    <path d="M949 720h15l8 8v26h-23zM964 720v8h8M954 739h13M954 746h13" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <rect x="730" y="326" width="460" height="356" rx="17" fill="#ffffff" stroke="#dce4e3" filter="url(#shadow)"/>
+    <text x="766" y="376" font-size="14" font-weight="700" letter-spacing="1" class="orange">WHEN IT IS TIME TO PRICE THE WORK</text>
+    <text x="766" y="443" font-size="28" font-weight="700">
+      <tspan x="766" dy="0">How do you build</tspan>
+      <tspan x="766" dy="36">and share a quote?</tspan>
+    </text>
+    <path d="M766 513h386" stroke="#dce4e3"/>
+    <text x="766" y="555" font-size="17" class="muted">
+      <tspan x="766" dy="0">Ask which parts take time:</tspan>
+      <tspan x="766" dy="25">labour, materials, VAT or follow-up.</tspan>
+    </text>
+  </g>
+
+  <g aria-label="Question three: follow-up and payment">
+    <circle cx="1676" cy="737" r="34" fill="#24744f"/>
+    <path d="M1664 720h24v34h-24zM1669 730h14M1669 737h14M1669 744h9" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <rect x="1388" y="358" width="456" height="324" rx="17" fill="#ffffff" stroke="#dce4e3" filter="url(#shadow)"/>
+    <text x="1424" y="407" font-size="14" font-weight="700" letter-spacing="1" class="green">AFTER THE CUSTOMER SAYS YES</text>
+    <text x="1424" y="467" font-size="28" font-weight="700">
+      <tspan x="1424" dy="0">How do you track</tspan>
+      <tspan x="1424" dy="36">what is still due?</tspan>
+    </text>
+    <path d="M1424 537h384" stroke="#dce4e3"/>
+    <text x="1424" y="578" font-size="17" class="muted">
+      <tspan x="1424" dy="0">Find out how they record payments</tspan>
+      <tspan x="1424" dy="25">and remember the next step.</tspan>
+    </text>
+  </g>
+
+  <g aria-label="Presenter guidance">
+    <rect x="76" y="790" width="1768" height="142" rx="16" fill="#172a3a"/>
+    <circle cx="126" cy="861" r="19" fill="#ed7137"/>
+    <path d="M119 861h14M126 854v14" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+    <text x="167" y="849" font-size="19" font-weight="700" class="white">Let their answers choose what you demonstrate.</text>
+    <text x="167" y="886" font-size="17" class="white">If quoting is the pain, start with the quote. If follow-up is the pain, show how the accepted quote becomes an invoice.</text>
+    <text x="1844" y="1012" text-anchor="end" font-size="15" class="muted">ProQuote · Product walkthrough</text>
+  </g>
+</svg>

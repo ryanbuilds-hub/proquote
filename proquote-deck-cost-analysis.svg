@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">One month of build-tool subscriptions</title>
+  <desc id="description">A one-month estimate for GitHub Copilot Pro and Claude Pro, totaling 30 US dollars or approximately 27 euros and 61 cents before applicable taxes.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172a3a; }
+      .muted { fill: #586b79; }
+      .orange { fill: #b94d20; }
+      .white { fill: #ffffff; }
+      .soft { fill: #c8d3dd; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#f2f5f4"/>
+  <rect width="1920" height="16" fill="#b94d20"/>
+
+  <g aria-label="Slide heading">
+    <rect x="76" y="66" width="50" height="50" rx="14" fill="#b94d20"/>
+    <text x="101" y="101" text-anchor="middle" font-size="29" font-weight="700" class="white">P</text>
+    <text x="143" y="100" font-size="27" font-weight="700" letter-spacing="-.7">ProQuote</text>
+    <text x="76" y="208" font-size="56" font-weight="700" letter-spacing="-2">One month of build-tool subscriptions</text>
+    <text x="80" y="260" font-size="24" class="muted">One user · monthly plans · subscription costs only</text>
+  </g>
+
+  <g aria-label="Monthly subscription cost breakdown">
+    <text x="96" y="363" font-size="15" font-weight="700" letter-spacing="1.1" class="muted">PLAN</text>
+    <text x="1220" y="363" text-anchor="end" font-size="15" font-weight="700" letter-spacing="1.1" class="muted">USD LIST PRICE</text>
+    <text x="1370" y="363" text-anchor="end" font-size="15" font-weight="700" letter-spacing="1.1" class="muted">APPROX. EUR</text>
+
+    <rect x="76" y="390" width="1294" height="164" rx="16" fill="#ffffff"/>
+    <rect x="106" y="423" width="48" height="48" rx="13" fill="#fff2e9"/>
+    <path d="M119 435h21v22h-21zM124 441h11M124 448h11" fill="none" stroke="#b94d20" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="182" y="445" font-size="25" font-weight="700">GitHub Copilot Pro</text>
+    <text x="182" y="480" font-size="17" class="muted">Individual plan · billed monthly</text>
+    <rect x="182" y="507" width="622" height="12" rx="6" fill="#e7ecec"/>
+    <rect x="182" y="507" width="207" height="12" rx="6" fill="#b94d20"/>
+    <text x="1220" y="454" text-anchor="end" font-size="25" font-weight="700">$10.00</text>
+    <text x="1370" y="454" text-anchor="end" font-size="25" font-weight="700">€9.20</text>
+
+    <rect x="76" y="574" width="1294" height="164" rx="16" fill="#ffffff"/>
+    <rect x="106" y="607" width="48" height="48" rx="13" fill="#e8eef4"/>
+    <path d="M118 643v-17l12-11 12 11v17h-9v-12h-6v12z" fill="#172a3a"/>
+    <text x="182" y="629" font-size="25" font-weight="700">Claude Pro</text>
+    <text x="182" y="664" font-size="17" class="muted">Monthly billing · not annual-discount pricing</text>
+    <rect x="182" y="691" width="622" height="12" rx="6" fill="#e7ecec"/>
+    <rect x="182" y="691" width="414" height="12" rx="6" fill="#172a3a"/>
+    <text x="1220" y="638" text-anchor="end" font-size="25" font-weight="700">$20.00</text>
+    <text x="1370" y="638" text-anchor="end" font-size="25" font-weight="700">€18.41</text>
+
+    <text x="96" y="797" font-size="16" class="muted">GitHub amount is for Copilot Pro, not GitHub's free repository-hosting plan.</text>
+  </g>
+
+  <g aria-label="Estimated total for one month">
+    <rect x="1430" y="390" width="414" height="348" rx="20" fill="#172a3a"/>
+    <text x="1474" y="449" font-size="15" font-weight="700" letter-spacing="1.1" class="soft">ESTIMATED TOTAL</text>
+    <text x="1474" y="542" font-size="56" font-weight="700" letter-spacing="-1.8" class="white">€27.61</text>
+    <text x="1476" y="585" font-size="22" class="soft">≈ $30.00 USD</text>
+    <path d="M1474 621h326" stroke="#405264" stroke-width="2"/>
+    <text x="1474" y="669" font-size="18" class="white">For one month, before</text>
+    <text x="1474" y="699" font-size="18" class="white">any applicable tax.</text>
+  </g>
+
+  <g aria-label="Pricing assumptions and sources">
+    <path d="M76 858h1768" stroke="#dce4e3" stroke-width="2"/>
+    <text x="80" y="903" font-size="16" class="muted">Converted at the ECB reference rate on 7 Dec 2026: €1 = $1.0865. Actual billing may differ due to exchange rates and tax.</text>
+    <text x="80" y="938" font-size="16" class="muted">Excludes add-on usage, hosting, database, payment processing and other app operating costs.</text>
+    <text x="80" y="992" font-size="14" class="muted">Sources: github.com/features/copilot/plans · claude.com/pricing · ECB USD/EUR reference rate</text>
+    <text x="1844" y="1012" text-anchor="end" font-size="15" class="orange">ProQuote · Build cost estimate</text>
+  </g>
+</svg>

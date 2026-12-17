@@ -9,7 +9,7 @@ export default async function QuotesPage() {
     return (
       <div className="page-content">
         <header className="page-heading">
-          <div><p className="eyebrow">Quote history</p><h1>Your quotes</h1></div>
+          <div><h1>Your quotes</h1></div>
         </header>
         <section className="panel empty-state">
           <h2>Saved quotes are part of your paid workspace</h2>
@@ -50,7 +50,6 @@ export default async function QuotesPage() {
     <div className="page-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Quote history</p>
           <h1>Your quotes</h1>
           <p className="muted">Your latest saved estimates for work and materials.</p>
         </div>
@@ -70,17 +69,17 @@ export default async function QuotesPage() {
               <tbody>
                 {quotes?.map((quote) => (
                   <tr key={quote.id}>
-                    <td>
+                    <td data-label="Quote">
                       <Link className="quote-table-link" href={`/quotes/${quote.id}`}>
                         <strong>{quote.quote_number}</strong>
                         <span className="table-secondary">{quote.description}</span>
                         <span className="table-open-hint">Open quote →</span>
                       </Link>
                     </td>
-                    <td>{quote.client_id ? clientNames.get(quote.client_id) ?? "Archived client" : "—"}</td>
-                    <td>{new Date(quote.created_at).toLocaleDateString("en-IE")}</td>
-                    <td><span className={`badge quote-status-${quote.status}`}>{quote.status}</span></td>
-                    <td className="align-right"><strong>{formatEuro(Number(quote.total))}</strong></td>
+                    <td data-label="Client">{quote.client_id ? clientNames.get(quote.client_id) ?? "Archived client" : "—"}</td>
+                    <td data-label="Date">{new Date(quote.created_at).toLocaleDateString("en-IE")}</td>
+                    <td data-label="Status"><span className={`badge quote-status-${quote.status}`}>{quote.status}</span></td>
+                    <td className="align-right" data-label="Total"><strong>{formatEuro(Number(quote.total))}</strong></td>
                   </tr>
                 ))}
               </tbody>

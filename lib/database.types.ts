@@ -189,6 +189,69 @@ export type Database = {
           status?: "scheduled" | "in_progress" | "completed" | "cancelled";
         }
       >;
+      icloud_calendar_connections: Table<
+        {
+          business_id: string;
+          credential_ciphertext: string;
+          calendar_url: string;
+          calendar_name: string;
+          sync_status: "pending" | "connected" | "error";
+          last_synced_at: string | null;
+          last_error_code: string | null;
+          next_attempt_at: string;
+          scan_after_job_id: string | null;
+          failure_count: number;
+          lease_token: string | null;
+          lease_until: string | null;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          business_id: string;
+          credential_ciphertext: string;
+          calendar_url: string;
+          calendar_name?: string;
+          sync_status?: "pending" | "connected" | "error";
+          last_synced_at?: string | null;
+          last_error_code?: string | null;
+          next_attempt_at?: string;
+          scan_after_job_id?: string | null;
+          failure_count?: number;
+          lease_token?: string | null;
+          lease_until?: string | null;
+        }
+      >;
+      icloud_calendar_events: Table<
+        {
+          business_id: string;
+          scheduled_job_id: string;
+          event_url: string | null;
+          event_etag: string | null;
+          last_synced_date: string | null;
+          last_synced_time: string | null;
+          sync_status: "pending" | "creating" | "synced" | "review_deleted" | "review_conflict" | "review_locked" | "review_unsupported" | "error";
+          last_error_code: string | null;
+          updated_at: string;
+        },
+        {
+          business_id: string;
+          scheduled_job_id: string;
+          event_url?: string | null;
+          event_etag?: string | null;
+          last_synced_date?: string | null;
+          last_synced_time?: string | null;
+          sync_status?: "pending" | "creating" | "synced" | "review_deleted" | "review_conflict" | "review_locked" | "review_unsupported" | "error";
+          last_error_code?: string | null;
+        }
+      >;
+      google_calendar_connections: Table<
+        Omit<Database["public"]["Tables"]["icloud_calendar_connections"]["Row"], "calendar_url"> & { calendar_id: string },
+        Omit<Database["public"]["Tables"]["icloud_calendar_connections"]["Insert"], "calendar_url"> & { calendar_id: string }
+      >;
+      google_calendar_events: Table<
+        Omit<Database["public"]["Tables"]["icloud_calendar_events"]["Row"], "event_url"> & { event_id: string },
+        Omit<Database["public"]["Tables"]["icloud_calendar_events"]["Insert"], "event_url"> & { event_id: string }
+      >;
       invoice_payments: Table<
         {
           id: string;
@@ -237,6 +300,68 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      claim_google_calendar_work: {
+        Args: { p_lease_token: string };
+        Returns: { business_id: string; credential_ciphertext: string; calendar_id: string; scan_after_job_id: string | null }[];
+      };
+      finish_google_calendar_work: Database["public"]["Functions"]["finish_icloud_calendar_work"];
+      advance_google_calendar_work: Database["public"]["Functions"]["advance_icloud_calendar_work"];
+      fetch_google_calendar_work: Database["public"]["Functions"]["fetch_icloud_calendar_work"];
+      google_calendar_lease_is_eligible: Database["public"]["Functions"]["icloud_calendar_lease_is_eligible"];
+      ensure_google_visit_link: Database["public"]["Functions"]["ensure_icloud_visit_link"];
+      apply_google_visit_operation: Database["public"]["Functions"]["apply_icloud_visit_operation"];
+      claim_icloud_calendar_work: {
+        Args: { p_lease_token: string };
+        Returns: { business_id: string; credential_ciphertext: string; calendar_url: string; scan_after_job_id: string | null }[];
+      };
+      finish_icloud_calendar_work: {
+        Args: { p_business_id: string; p_lease_token: string; p_error_code?: string | null; p_more?: boolean };
+        Returns: boolean;
+      };
+      advance_icloud_calendar_work: {
+        Args: { p_business_id: string; p_lease_token: string; p_job_id: string };
+        Returns: boolean;
+      };
+      fetch_icloud_calendar_work: {
+        Args: { p_business_id: string; p_lease_token: string; p_after?: string | null };
+        Returns: {
+          id: string;
+          quote_id: string;
+          scheduled_date: string;
+          scheduled_time: string;
+          status: "scheduled" | "in_progress" | "completed" | "cancelled";
+          updated_at: string;
+          quote_number: string;
+          description: string;
+          client_name: string;
+          link_status: "pending" | "creating" | "synced" | "review_deleted" | "review_conflict" | "review_locked" | "review_unsupported" | "error" | null;
+          last_synced_date: string | null;
+          last_synced_time: string | null;
+        }[];
+      };
+      icloud_calendar_lease_is_eligible: {
+        Args: { p_business_id: string; p_lease_token: string };
+        Returns: boolean;
+      };
+      ensure_icloud_visit_link: {
+        Args: { p_business_id: string; p_job_id: string; p_lease_token: string };
+        Returns: boolean;
+      };
+      apply_icloud_visit_operation: {
+        Args: {
+          p_business_id: string;
+          p_job_id: string;
+          p_lease_token: string;
+          p_expected_updated_at: string;
+          p_expected_link_status: string;
+          p_operation: string;
+          p_date?: string | null;
+          p_time?: string | null;
+          p_etag?: string | null;
+          p_reason?: string | null;
+        };
+        Returns: boolean;
+      };
       current_business_id: { Args: Record<string, never>; Returns: string | null };
       has_active_subscription: { Args: Record<string, never>; Returns: boolean };
       is_platform_admin: { Args: Record<string, never>; Returns: boolean };

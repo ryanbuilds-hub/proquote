@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CalendarExportButton } from "@/components/calendar-export-button";
+import { IcloudReview } from "@/components/icloud-review";
 import { ScheduledJobStatusActions } from "@/components/job-scheduling";
 import type { CalendarExportVisit } from "@/lib/calendar";
 import {
@@ -10,6 +11,8 @@ import {
   type ScheduledJobStatus,
 } from "@/lib/scheduling";
 import { requireWorkspace } from "@/lib/workspace";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { googleCalendarConfig } from "@/lib/google-calendar-oauth";
 
 type AgendaVisit = {
   id: string;
@@ -47,7 +50,27 @@ export default async function SchedulePage() {
     .order("scheduled_time");
   if (jobsError) throw new Error(`Could not load schedule: ${jobsError.message}`);
 
-  const quoteIds = [...new Set((jobs ?? []).map((job) => job.quote_id))];
+  const reviewResult = process.env.ICLOUD_SYNC_ENABLED === "true"
+    ? await createAdminClient().from("icloud_calendar_events").select("scheduled_job_id,sync_status,last_error_code")
+        .eq("business_id", business.id)
+        .in("sync_status", ["review_deleted", "review_conflict", "review_locked", "review_unsupported"])
+    : null;
+  if (reviewResult?.error) throw new Error("Could not load calendar reviews.");
+  const googleReviewResult = googleCalendarConfig()
+    ? await createAdminClient().from("google_calendar_events").select("scheduled_job_id,sync_status,last_error_code")
+        .eq("business_id", business.id)
+        .in("sync_status", ["review_deleted", "review_conflict", "review_locked", "review_unsupported"])
+    : null;
+  if (googleReviewResult?.error) throw new Error("Could not load Google Calendar reviews.");
+  const reviewIds = [...new Set([...(reviewResult?.data ?? []), ...(googleReviewResult?.data ?? [])]
+    .map((item) => item.scheduled_job_id))];
+  const { data: reviewJobs, error: reviewJobsError } = reviewIds.length
+    ? await supabase.from("scheduled_jobs").select("id,quote_id,status")
+        .eq("business_id", business.id).in("id", reviewIds)
+    : { data: [], error: null };
+  if (reviewJobsError) throw new Error("Could not load calendar review visits.");
+
+  const quoteIds = [...new Set([...(jobs ?? []), ...(reviewJobs ?? [])].map((job) => job.quote_id))];
   const { data: quotes, error: quotesError } = quoteIds.length
     ? await supabase
         .from("quotes")
@@ -72,6 +95,21 @@ export default async function SchedulePage() {
   if ((quotes ?? []).length !== quoteIds.length) {
     throw new Error("Could not match every scheduled visit to its quote.");
   }
+  function makeReviews(items: { scheduled_job_id: string; sync_status: string; last_error_code: string | null }[]) {
+    const jobsById = new Map((reviewJobs ?? []).map((job) => [job.id, job]));
+    return items.map((item) => {
+      const job = jobsById.get(item.scheduled_job_id);
+      if (!job) throw new Error("A calendar review is missing its visit.");
+      const quote = quoteById.get(job.quote_id);
+      if (!quote) throw new Error("A calendar review is missing its quote.");
+      return {
+        jobId: job.id, quoteId: job.quote_id, description: quote.description,
+        status: item.sync_status, reason: item.last_error_code, scheduled: job.status === "scheduled",
+      };
+    });
+  }
+  const calendarReviews = makeReviews(reviewResult?.data ?? []);
+  const googleReviews = makeReviews(googleReviewResult?.data ?? []);
 
   const visits: AgendaVisit[] = (jobs ?? []).map((job) => {
     const quote = quoteById.get(job.quote_id);
@@ -125,6 +163,8 @@ export default async function SchedulePage() {
           It is a snapshot; download it again after changing your schedule.
         </p>
       )}
+      <IcloudReview reviews={calendarReviews} />
+      <IcloudReview provider="google" reviews={googleReviews} />
 
       {groups.size ? (
         <div className="schedule-agenda">

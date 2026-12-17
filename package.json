@@ -7,19 +7,25 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test lib/quotes.test.ts lib/business-logo.test.ts lib/quote-follow-up.test.ts lib/invoices.test.ts lib/scheduling.test.ts lib/calendar.test.ts lib/customer-reminders.test.ts lib/workspace-access.test.ts",
+    "test": "tsx --test lib/quotes.test.ts lib/business-logo.test.ts lib/quote-follow-up.test.ts lib/invoices.test.ts lib/scheduling.test.ts lib/calendar.test.ts lib/calendar-credentials.test.ts lib/calendar-sync.test.ts lib/icloud-http.test.ts lib/icloud-events.test.ts lib/icloud-event-data.test.ts lib/icloud-sync-plan.test.ts lib/icloud-sync-visit.test.ts lib/icloud-discovery.test.ts lib/icloud-database.test.ts lib/icloud-cron-auth.test.ts lib/google-calendar-events.test.ts lib/google-calendar-oauth.test.ts lib/google-calendar-database.test.ts lib/customer-reminders.test.ts lib/workspace-access.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.49.0",
+    "debug": "^4.4.3",
+    "google-auth-library": "^11.4.1",
+    "ical.js": "^2.2.1",
     "next": "^16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "stripe": "^17.7.0"
+    "stripe": "^17.7.0",
+    "tsdav": "^2.1.8"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
     "@types/node": "^22.13.10",
+    "@types/debug": "^4.1.12",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "eslint": "^9.22.0",

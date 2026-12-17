@@ -20,7 +20,6 @@ export default async function BillingPage({
     <div className="page-content narrow-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Account</p>
           <h1>Monthly access</h1>
           <p className="muted">Subscription status for {business.name}.</p>
         </div>

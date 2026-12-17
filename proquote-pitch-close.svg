@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">ProQuote pitch: invite feedback</title>
+  <desc id="description">A closing slide asking a potential customer whether ProQuote fits their workflow and inviting feedback on one sample job.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .soft { fill: #c8d3dd; }
+      .orange { fill: #ff9a66; }
+      .dark { fill: #172a3a; }
+      .muted { fill: #586b79; }
+      .green { fill: #24744f; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#172a3a"/>
+  <path d="M0 0h1920v16H0z" fill="#ed7137"/>
+  <circle cx="1550" cy="510" r="370" fill="#1b3146"/>
+  <circle cx="1550" cy="510" r="280" fill="none" stroke="#30485d" stroke-width="2"/>
+  <circle cx="1550" cy="510" r="190" fill="none" stroke="#30485d" stroke-width="2"/>
+
+  <g aria-label="ProQuote brand">
+    <rect x="76" y="68" width="52" height="52" rx="14" fill="#ed7137"/>
+    <text x="102" y="105" text-anchor="middle" font-size="31" font-weight="700">P</text>
+    <text x="145" y="104" font-size="28" font-weight="700" letter-spacing="-.8">ProQuote</text>
+  </g>
+
+  <g aria-label="Closing question">
+    <text x="76" y="288" font-size="17" font-weight="700" letter-spacing="1.4" class="orange">YOUR TURN</text>
+    <text x="76" y="405" font-size="68" font-weight="700" letter-spacing="-2.5">
+      <tspan x="76" dy="0">Could ProQuote fit</tspan>
+      <tspan x="76" dy="83">the way you work?</tspan>
+    </text>
+    <text x="80" y="576" font-size="26" class="soft">
+      <tspan x="80" dy="0">Let’s walk through one sample job together.</tspan>
+      <tspan x="80" dy="39">Your feedback can help shape what comes next.</tspan>
+    </text>
+    <rect x="80" y="692" width="388" height="67" rx="11" fill="#ed7137"/>
+    <text x="274" y="735" text-anchor="middle" font-size="20" font-weight="700">Share your feedback</text>
+    <text x="80" y="942" font-size="16" class="soft">A CONVERSATION, NOT A COMMITMENT</text>
+  </g>
+
+  <g aria-label="Feedback topics">
+    <rect x="1130" y="270" width="582" height="480" rx="20" fill="#f2f5f4"/>
+    <text x="1180" y="333" font-size="15" font-weight="700" letter-spacing="1" class="muted">WHAT WOULD MAKE IT USEFUL?</text>
+    <path d="M1212 415v231" stroke="#d6b49f" stroke-width="3"/>
+
+    <circle cx="1212" cy="420" r="23" fill="#b94d20"/>
+    <path d="M1202 421h20M1212 411v20" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+    <text x="1260" y="414" font-size="21" font-weight="700" class="dark">Client details</text>
+    <text x="1260" y="443" font-size="16" class="muted">What do you need to keep close?</text>
+
+    <circle cx="1212" cy="526" r="23" fill="#b94d20"/>
+    <path d="M1202 519h20M1202 526h20M1202 533h14" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+    <text x="1260" y="520" font-size="21" font-weight="700" class="dark">Quoting</text>
+    <text x="1260" y="549" font-size="16" class="muted">What would make a quote easier?</text>
+
+    <circle cx="1212" cy="632" r="23" fill="#24744f"/>
+    <path d="M1202 624h20v17h-20zM1206 630h12M1206 635h8" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="1260" y="626" font-size="21" font-weight="700" class="dark">Follow-through</text>
+    <text x="1260" y="655" font-size="16" class="muted">What should happen after “yes”?</text>
+  </g>
+
+  <g aria-hidden="true">
+    <path d="M1015 510h73" fill="none" stroke="#ff9a66" stroke-width="3"/>
+    <path d="m1071 496 17 14-17 14" fill="none" stroke="#ff9a66" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+
+  <text x="1844" y="1012" text-anchor="end" font-size="16" class="soft">ProQuote · Product walkthrough</text>
+</svg>

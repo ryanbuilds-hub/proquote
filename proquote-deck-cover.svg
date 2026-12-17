@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.333333in" height="7.5in" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">ProQuote: keep the details with the job</title>
+  <desc id="description">Presentation cover introducing ProQuote as a practical workspace for customer details, quotes and invoice tracking.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .soft { fill: #c8d3dd; }
+      .orange { fill: #ff9a66; }
+      .dark { fill: #172a3a; }
+      .muted-dark { fill: #586b79; }
+      .green { fill: #24744f; }
+    </style>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="17" flood-color="#07111b" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#172a3a"/>
+  <rect width="1920" height="16" fill="#ed7137"/>
+  <circle cx="1810" cy="106" r="205" fill="#1d3348"/>
+  <circle cx="1810" cy="106" r="138" fill="none" stroke="#30485d" stroke-width="2"/>
+
+  <g aria-label="ProQuote brand">
+    <rect x="76" y="70" width="52" height="52" rx="14" fill="#ed7137"/>
+    <text x="102" y="107" text-anchor="middle" font-size="31" font-weight="700">P</text>
+    <text x="145" y="106" font-size="28" font-weight="700" letter-spacing="-.8">ProQuote</text>
+    <text x="1844" y="102" text-anchor="end" font-size="16" font-weight="700" letter-spacing="1.4" class="soft">A WORKSPACE FOR TRADESPEOPLE</text>
+  </g>
+
+  <g aria-label="Presentation title">
+    <text x="76" y="321" font-size="72" font-weight="700" letter-spacing="-2.8">
+      <tspan x="76" dy="0">The work doesn't stop</tspan>
+      <tspan x="76" dy="88">at the quote.</tspan>
+    </text>
+    <text x="80" y="546" font-size="28" class="soft">
+      <tspan x="80" dy="0">Keep customer details, clear quotes and invoice</tspan>
+      <tspan x="80" dy="42">tracking together in one practical workspace.</tspan>
+    </text>
+    <path d="M80 675h455" stroke="#ed7137" stroke-width="4" stroke-linecap="round"/>
+    <text x="80" y="724" font-size="19" font-weight="700" letter-spacing=".8" class="orange">QUOTE · ORGANISE · FOLLOW THROUGH</text>
+    <text x="80" y="957" font-size="17" class="soft">A SHORT PRODUCT WALKTHROUGH</text>
+  </g>
+
+  <g aria-label="Client, quote and invoice workflow">
+    <rect x="1020" y="204" width="770" height="696" rx="22" fill="#f2f5f4" filter="url(#shadow)"/>
+    <text x="1072" y="265" font-size="15" font-weight="700" letter-spacing="1.2" class="muted-dark">ONE JOB, KEPT IN VIEW</text>
+    <path d="M1128 360v420" stroke="#d7a98f" stroke-width="3"/>
+
+    <circle cx="1128" cy="380" r="27" fill="#b94d20"/>
+    <path d="M1118 388v-2a10 10 0 0 1 20 0v2M1128 374a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+    <text x="1180" y="373" font-size="15" font-weight="700" letter-spacing=".7" class="muted-dark">CUSTOMER</text>
+    <text x="1180" y="412" font-size="26" font-weight="700" class="dark">Keep client details close</text>
+    <text x="1180" y="442" font-size="17" class="muted-dark">A saved record, ready for the next job.</text>
+    <path d="M1180 470h550" stroke="#dce4e3" stroke-width="1"/>
+
+    <circle cx="1128" cy="580" r="27" fill="#b94d20"/>
+    <path d="M1119 568h13l6 6v20h-19zM1132 568v7h6M1123 582h10M1123 588h10" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="1180" y="573" font-size="15" font-weight="700" letter-spacing=".7" class="muted-dark">QUOTE</text>
+    <text x="1180" y="612" font-size="26" font-weight="700" class="dark">Make the price easy to follow</text>
+    <text x="1180" y="642" font-size="17" class="muted-dark">Labour · materials · VAT · total</text>
+    <path d="M1180 670h550" stroke="#dce4e3" stroke-width="1"/>
+
+    <circle cx="1128" cy="780" r="27" fill="#24744f"/>
+    <path d="M1118 768h20v24l-5-3-5 3-5-3-5 3zM1123 775h10M1123 781h10" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="1180" y="773" font-size="15" font-weight="700" letter-spacing=".7" class="muted-dark">INVOICE</text>
+    <text x="1180" y="812" font-size="26" font-weight="700" class="dark">Track the balance</text>
+    <text x="1180" y="842" font-size="17" class="muted-dark">Carry accepted work through to payment records.</text>
+  </g>
+</svg>

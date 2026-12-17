@@ -53,7 +53,6 @@ export default async function InvoicesPage() {
     <div className="page-content">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Payments and balances</p>
           <h1>Invoices</h1>
           <p className="muted">Invoices are created from accepted quotes. Record deposits and payments as they arrive.</p>
         </div>
@@ -92,17 +91,17 @@ export default async function InvoicesPage() {
                   });
                   return (
                     <tr key={invoice.id}>
-                      <td>
+                      <td data-label="Invoice">
                         <Link className="quote-table-link" href={`/invoices/${invoice.id}`}>
                           <strong>{invoice.invoice_number}</strong>
                           <span className="table-secondary">{snapshot.quote.description}</span>
                           <span className="table-open-hint">Open invoice →</span>
                         </Link>
                       </td>
-                      <td>{snapshot.client?.name ?? "No client"}</td>
-                      <td>{formatInvoiceDate(invoice.due_date)}</td>
-                      <td><span className={`badge invoice-status-${status}`}>{statusLabels[status]}</span></td>
-                      <td className="align-right"><strong>{formatEuro(getInvoiceBalance(total, amountPaid))}</strong></td>
+                      <td data-label="Client">{snapshot.client?.name ?? "No client"}</td>
+                      <td data-label="Due">{formatInvoiceDate(invoice.due_date)}</td>
+                      <td data-label="Status"><span className={`badge invoice-status-${status}`}>{statusLabels[status]}</span></td>
+                      <td className="align-right" data-label="Balance"><strong>{formatEuro(getInvoiceBalance(total, amountPaid))}</strong></td>
                     </tr>
                   );
                 })}

@@ -188,7 +188,7 @@ export function QuoteCalculator({
 
       <aside className="quote-summary">
         <section className="panel">
-          <div className="section-heading"><div><p className="eyebrow">Estimate</p><h2>Quote summary</h2></div></div>
+          <div className="section-heading"><div><h2>Quote summary</h2></div></div>
           {calculation ? (
             <>
               <div className="quote-lines">

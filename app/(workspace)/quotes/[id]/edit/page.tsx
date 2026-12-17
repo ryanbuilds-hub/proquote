@@ -66,7 +66,6 @@ export default async function EditQuotePage({
       </nav>
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Edit saved quote</p>
           <h1>Update the job estimate</h1>
           <p className="muted">
             Saving changes recalculates the total and moves the quote back to Draft for review.
